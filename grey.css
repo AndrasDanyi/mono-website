@@ -164,3 +164,22 @@
 
 /* iPhone button hover: keep its outline and a soft centred glow (no purple, which sat off to one side) */
 .oh .ios:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 0 24px rgba(255,255,255,.18)}
+
+/* Phones: the prompter as a notch at the very top; the laptop is gone and the header waits */
+.oh .ph-notch{display:none}
+.oh.phone .hero-mac{display:none}
+.oh.phone .ph-notch{display:block;position:relative;z-index:2;width:min(86%,440px);margin:0 auto;background:#000;border-radius:0 0 26px 26px;padding:14px 22px 18px}
+.oh.phone .ph-notch::before,.oh.phone .ph-notch::after{content:"";position:absolute;top:0;width:18px;height:18px}
+.oh.phone .ph-notch::before{left:-18px;background:radial-gradient(circle at 0 100%,transparent 17.5px,#000 18px)}
+.oh.phone .ph-notch::after{right:-18px;background:radial-gradient(circle at 100% 100%,transparent 17.5px,#000 18px)}
+.oh.phone .ph-view{height:104px;overflow:hidden;-webkit-mask-image:linear-gradient(rgba(0,0,0,.35),#000 45%);mask-image:linear-gradient(rgba(0,0,0,.35),#000 45%)}
+.oh.phone .ph-text{font:700 15.5px/26px "JetBrains Mono",ui-monospace,monospace;color:#fff;text-align:center;letter-spacing:-.02em}
+.oh.phone .ph-glow{position:absolute;left:30%;right:30%;bottom:-2px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,92,255,.85),rgba(124,92,255,0));filter:blur(6px);pointer-events:none}
+.oh.phone .oh-stage{padding-top:36px}
+.top{transition:background .3s,box-shadow .3s,transform .35s ease,opacity .3s}
+@media(max-width:699px){html.notch-on .top{transform:translateY(-100%);opacity:0;pointer-events:none}}
+.oh.phone :is(.h1,.sub,.note){text-align:center}
+.oh.phone .h1 :is(.l1,.l2){display:block}
+/* bigger notch text: a few words per line, so it reads like Mono following along */
+.oh.phone .ph-text{font-size:clamp(20px,5.6vw,26px);line-height:1.6}
+.oh.phone .ph-view{height:calc(clamp(20px,5.6vw,26px) * 1.6 * 3)}

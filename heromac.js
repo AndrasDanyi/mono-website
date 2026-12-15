@@ -10,33 +10,50 @@
     };
     tick(); setInterval(tick, 15000);
   }
-  const text = document.querySelector('.hm-text'), view = document.querySelector('.hm-view');
-  if (!text || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // Step up a line at a time until the last line is in the reading spot, hold a beat, then
   // fade the text out, put it back at the start and fade it in again.
-  let line = 0;
-  text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
-  const next = () => {
-    const lh = parseFloat(getComputedStyle(text).lineHeight);
-    const last = Math.max(0, Math.round(text.scrollHeight / lh) - 2);
-    if (line < last) {
-      line++;
-      text.style.transform = `translateY(${-line * lh}px)`;
-      setTimeout(next, line === last ? 3000 : 1800);
-      return;
-    }
-    text.style.opacity = '0';
-    setTimeout(() => {
-      line = 0;
-      text.style.transition = 'none';
-      text.style.transform = 'translateY(0)';
-      text.offsetHeight;
-      text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
-      text.style.opacity = '1';
-      setTimeout(next, 2400);
-    }, 650);
+  const scroll = (text, view) => {
+    let line = 0;
+    text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
+    const next = () => {
+      const lh = parseFloat(getComputedStyle(text).lineHeight);
+      if (!lh || !view.clientHeight) { setTimeout(next, 1800); return; }   // hidden at this width
+      const shown = Math.max(1, Math.floor(view.clientHeight / lh));
+      const last = Math.max(0, Math.round(text.scrollHeight / lh) - shown);
+      if (line < last) {
+        line++;
+        text.style.transform = `translateY(${-line * lh}px)`;
+        setTimeout(next, line === last ? 3000 : 1800);
+        return;
+      }
+      text.style.opacity = '0';
+      setTimeout(() => {
+        line = 0;
+        text.style.transition = 'none';
+        text.style.transform = 'translateY(0)';
+        text.offsetHeight;
+        text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
+        text.style.opacity = '1';
+        setTimeout(next, 2400);
+      }, 650);
+    };
+    setTimeout(next, 1800);
   };
-  setTimeout(next, 1800);
+  [['.hm-text', '.hm-view'], ['.ph-text', '.ph-view']].forEach(([t, v]) => {
+    const text = document.querySelector(t), view = document.querySelector(v);
+    if (text && view) scroll(text, view);
+  });
+})();
+
+// Phones: the prompter hangs from the top of the page like a notch, and the header stays out of
+// the way until it has scrolled off.
+(() => {
+  const n = document.querySelector('.ph-notch');
+  if (!n) return;
+  new IntersectionObserver(es => {
+    document.documentElement.classList.toggle('notch-on', es[es.length - 1].isIntersecting);
+  }).observe(n);
 })();
 
 // The script window can be dragged around the screen (it may hang off the bottom).
