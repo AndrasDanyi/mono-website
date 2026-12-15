@@ -1,0 +1,109 @@
+/* Desk hero: a photo of a MacBook on a dark desk, with the meeting screen and the live notch prompter
+   laid over the MacBook's display. The sticky header sits on top of everything. */
+:where(.dh *,.top *){box-sizing:border-box;margin:0;padding:0}
+
+/* sticky header */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);font-family:Inter,system-ui,sans-serif;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(14,14,13,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top a{color:inherit;text-decoration:none}
+.top .logo{display:flex;align-items:center;gap:9px;color:#f4f3ef}
+.top .logo .mark{width:24px;height:24px}.top .logo .mk-g{fill:#5d5c58}.top .logo .wm{font-size:20px}
+.top .menu{position:absolute;left:50%;transform:translateX(-50%);height:38px;display:flex;align-items:center;gap:2px;padding:0 4px;border-radius:19px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.top .menu a{height:30px;padding:0 15px;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#d9d7d1;letter-spacing:-.01em;transition:background .25s,color .25s}
+.top .menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .get{position:relative}
+.top .get-btn{height:38px;padding:0 16px 0 18px;border:0;border-radius:19px;background:#f4f3ef;color:#121212;font:500 13.5px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;cursor:pointer}
+.top .get-btn:hover{background:#fff}
+.top .chev{width:12px;height:12px;transition:transform .25s}
+.top .get.open .chev{transform:rotate(180deg)}
+.top .get-menu{position:absolute;right:0;top:calc(100% + 8px);width:236px;padding:6px;border-radius:16px;background:#1b1b1a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 48px -16px rgba(0,0,0,.7);opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .2s,translate .2s,visibility .2s}
+.top .get.open .get-menu{opacity:1;visibility:visible;translate:0 0}
+.top .get-menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:#f4f3ef;transition:background .2s}
+.top .get-menu a:hover,.top .get-menu a:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.top .get-menu .ico{width:20px;height:20px;flex:none;color:#a99bff}
+.top .get-menu b{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em}
+.top .get-menu small{display:block;font-size:12px;color:#8d8b86;margin-top:1px}
+
+/* hero */
+.dh{position:relative;height:max(100vh,720px);padding:0;overflow:hidden;background:#151512;font-family:Inter,system-ui,sans-serif;--h:calc(max(100vh,720px) * 1.12)}
+.dh a{color:inherit;text-decoration:none}
+.dh-scene{position:absolute;left:50%;top:calc(var(--h) * .075);height:var(--h);aspect-ratio:3/2;transform:translateX(-50%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.dh-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the MacBook's display in the photo (measured on the 4500x3000 original: x 1444-3028, y 1290-2297) */
+.dh-screen{position:absolute;left:32.089%;top:43%;width:35.2%;height:33.567%;overflow:hidden;border-radius:1.6% 1.6% 0 0/2.4% 2.4% 0 0;background:#000}
+.dh-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,.12));pointer-events:none}
+.dh .mk-screen{position:absolute;left:0;top:0;width:796px;height:506px;transform-origin:0 0;transform:scale(var(--ss,.6));overflow:hidden;background:#9aa3ad url(img/wallpaper.jpg) center/cover;font-family:Inter,system-ui,sans-serif}
+/* darken the lamp light behind the headline, and fade the bottom into the page */
+.dh-dim{position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(70% 46% at 50% 22%,rgba(21,21,18,.74),rgba(21,21,18,.35) 60%,rgba(21,21,18,0) 100%),
+  linear-gradient(rgba(11,11,13,0) calc(100% - 120px),#0b0b0d)}
+.dh-copy{position:relative;z-index:2;padding-top:calc(76px + clamp(20px,4.5vh,60px));text-align:center;color:#f4f3ef}
+.dh h1{font-family:Newsreader,Georgia,serif;color:#f6f5f1;line-height:.88;letter-spacing:0}
+.dh h1 .l1{display:block;font-weight:500;font-size:clamp(52px,7.4vw,100px);font-variation-settings:'opsz' 72;letter-spacing:-.06em;word-spacing:.09em}
+.dh h1 .l2{display:block;font-style:italic;font-weight:400;font-size:clamp(50px,7.2vw,97px);font-variation-settings:'opsz' 72;letter-spacing:-.055em;word-spacing:.09em}
+.dh .sub{margin:26px auto 0;max-width:640px;font-size:16.5px;line-height:1.42;color:#b9b7b0;letter-spacing:-.01em}
+.dh .ctas{margin-top:28px;display:flex;justify-content:center;gap:12px}
+.dh .btn{height:48px;padding:0 24px;border-radius:24px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;transition:transform .2s,background .2s}
+.dh .btn:hover{transform:translateY(-1px)}
+.dh .btn .ap{width:15px;height:15px;margin-top:-2px}
+.dh .go{background:#7C5CFF;color:#fff;box-shadow:0 12px 30px -10px rgba(124,92,255,.75)}
+.dh .ios{background:rgba(255,255,255,.08);color:#f4f3ef;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dh .ios:hover{background:rgba(255,255,255,.13)}
+.dh .note{margin-top:16px;font-size:12.5px;color:#8f8d87}
+.dh .note a{text-decoration:underline;text-underline-offset:2px}.dh .note a:hover{color:#f4f3ef}
+
+/* entrance */
+@keyframes dh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:none}}
+@keyframes dh-fade{from{opacity:0}to{opacity:1}}
+.dh h1 .l1{animation:dh-rise 1s cubic-bezier(.2,.8,.2,1) .15s both}
+.dh h1 .l2{animation:dh-rise 1s cubic-bezier(.2,.8,.2,1) .3s both}
+.dh .sub{animation:dh-rise .9s cubic-bezier(.2,.8,.2,1) .5s both}
+.dh .ctas{animation:dh-rise .8s cubic-bezier(.2,.8,.2,1) .65s both}
+.dh .note{animation:dh-rise .8s cubic-bezier(.2,.8,.2,1) .8s both}
+.dh-scene{animation:dh-fade 1.6s ease .05s both}
+@media(prefers-reduced-motion:reduce){.dh *,.dh-scene{animation:none!important}}
+
+/* phones: copy first, then the photo below it, cropped around the MacBook */
+@media(max-width:700px){
+  .top{height:64px}
+  .top .menu{display:none}
+  .dh{height:auto;--h:auto;display:flex;flex-direction:column}
+  .dh-copy{padding:104px 20px 0;text-align:left}
+  .dh h1 .l1{font-size:46px}.dh h1 .l2{font-size:44px}
+  .dh .sub{margin-top:18px;font-size:15.5px}.dh .sub br{display:none}
+  .dh .ctas{flex-direction:column;gap:10px;margin-top:24px}
+  .dh .btn{width:100%}
+  .dh-scene{position:relative;left:auto;top:auto;transform:none;width:260vw;height:auto;margin:-40vw 0 0 -78vw;flex:none;order:2;-webkit-mask:none;mask:none;z-index:0}
+  .dh-copy{z-index:2}
+  .dh-dim{background:linear-gradient(rgba(11,11,13,0) calc(100% - 80px),#0b0b0d)}
+}
+.dh .mk-bar{position:absolute;left:0;right:0;top:-1px;height:23px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(128,134,145,.8);color:#fff;font-size:10.5px}
+.dh .mk-bar b{font-weight:600}
+.dh .mk-apple{width:9px;height:11px;background:#fff;border-radius:45% 45% 50% 50%}
+.dh .mk-bar em{margin-left:auto;font-style:normal;font-weight:500}
+.dh .mk-call{position:absolute;left:16%;right:16%;top:24%;bottom:-20px;border-radius:9px;background:#1d1d20;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 50px -20px rgba(0,0,0,.6);overflow:hidden}
+.dh .mk-tb{height:20px;display:flex;gap:5px;align-items:center;padding:0 9px;border-bottom:1px solid rgba(255,255,255,.05)}
+.dh .mk-tb i{width:7px;height:7px;border-radius:50%;background:#55555a}
+.dh .mk-grid{position:absolute;inset:26px 6px 6px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
+.dh .mk-tile{position:relative;border-radius:6px;background:#2a2a2e;display:grid;place-items:center}
+.dh .mk-av{width:38px;height:38px;border-radius:50%;background:#4a4a50;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.dh .mk-av.mk-you{font-size:10px}
+.dh .mk-name{position:absolute;left:5px;bottom:5px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.45);color:#fff;font-size:8.5px}
+.dh .mk-notch{position:absolute;left:50%;top:-2px;width:300px;transform:translateX(-50%);background:#000;border-radius:0 0 18px 18px;padding:20px 14px 12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.dh .mk-cam{position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1d1d26;box-shadow:0 0 0 1px #0a0a0a}
+.dh .mk-view{height:72px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.dh .mk-col{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.dh .mk-col.snap,.dh .mk-col.snap .mk-line{transition:none!important}
+.dh .mk-line{height:24px;line-height:24px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:17.5px;letter-spacing:-.01em;color:#fff;opacity:.35;white-space:nowrap;transition:opacity .6s}
+.dh .mk-line.on{opacity:1}
+.dh .mk-ctrl{display:none;justify-content:center;gap:7px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.dh .mk-g{text-align:center}
+.dh .mk-g+.mk-g{padding-left:7px;border-left:1px solid rgba(255,255,255,.1)}
+.dh .mk-g small{display:block;font-size:5.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a8a90;margin-bottom:3px}
+.dh .mk-g>div{display:flex;gap:4px}
+.dh .mk-b{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:6px;font-weight:500;color:#e6e6ea;width:22px}
+.dh .mk-b i{width:18px;height:18px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;color:#fff}
+.dh .mk-b i svg{width:9px;height:9px}
+.dh .mk-b i b{font-size:7px;font-weight:700}.oh .mk-b i b span{font-size:5px}
+.dh .mk-b.on i{background:#7C5CFF;box-shadow:0 0 10px rgba(124,92,255,.6)}

@@ -1,0 +1,167 @@
+/* Orbit hero: a fixed 1440x981 stage scaled to the section width (ported from orbit-cards-hero) */
+:where(.oh *){box-sizing:border-box;margin:0;padding:0}
+.oh{position:relative;width:100%;padding:0;height:max(calc(1041px * var(--oh-s,1)),100vh);overflow:hidden;background:#f3f2ee}
+.oh .oh-stage{position:absolute;left:0;top:0;width:var(--oh-w,1440px);height:max(1041px,calc(100vh / var(--oh-s,1)));transform:scale(var(--oh-s,1));transform-origin:0 0;font-family:Inter,system-ui,sans-serif;color:#111;-webkit-font-smoothing:antialiased;line-height:normal;letter-spacing:normal;text-align:left;font-weight:400}
+.oh a{color:inherit;text-decoration:none}
+.oh .abs{position:absolute}
+
+/* nav */
+.oh .logo{left:84px;top:30px;font-size:22px;font-weight:600;letter-spacing:-.035em;line-height:28px;display:flex;align-items:center;gap:9px}
+.oh .logo .mark{width:26px;height:26px}.oh .logo .mk-g{fill:#cfcdc7}.oh .logo .wm{font-size:22px;color:#111}
+.oh .menu{left:calc(50% - 200px);top:26px;width:400px;height:38px;border-radius:19px;background:#f8f7f4;box-shadow:inset 0 0 0 1px #e4e2dc,0 1px 2px rgba(0,0,0,.03);display:flex;align-items:center;padding:0 4px}
+.oh .menu a{height:30px;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#1b1b1b;letter-spacing:-.01em;transition:background .25s}
+.oh .menu a:hover{background:#ecebe6}
+.oh .menu a:nth-child(1){width:82px}.oh .menu a:nth-child(2){width:116px}.oh .menu a:nth-child(3){width:86px}.oh .menu a:nth-child(4){width:108px}
+.oh .menu a.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 10px -4px rgba(0,0,0,.08)}
+.oh .app{right:83px;top:26px;width:133px;height:38px;border-radius:19px;background:#151515;color:#fff;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:500;letter-spacing:-.01em}
+.oh .app svg,.oh .btn svg{width:12px;height:12px;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.oh .app:hover svg{transform:translate(2px,-2px)}
+
+/* headline */
+.oh .h1{left:0;right:0;top:131px;scale:var(--oh-k,1);transform-origin:50% 0;text-align:center;font-family:Newsreader,Georgia,serif;color:#121212}
+.oh .h1 .l1{display:block;font-weight:500;font-size:101.8px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.06em;word-spacing:.09em;transform:scaleX(.95)}
+.oh .h1 .l2{display:block;font-style:italic;font-weight:400;font-size:98.4px;line-height:88px;font-variation-settings:'opsz' 72;letter-spacing:-.055em;word-spacing:.09em;transform:scaleX(.987)}
+.oh .sub{left:0;right:0;top:calc(325px - var(--oh-up,0px));text-align:center;font-size:16.5px;line-height:21.5px;color:#7d7c78;letter-spacing:-.01em}
+.oh .btn{white-space:nowrap;top:calc(392px - var(--oh-up,0px));height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:15.5px;font-weight:500;letter-spacing:-.015em;cursor:pointer}
+.oh .go{left:calc(50% - 222px);width:214px;background:#7C5CFF;color:#fff;box-shadow:0 12px 28px -12px rgba(124,92,255,.8)}
+.oh .btn .ap{width:15px;height:15px;margin-top:-2px}
+.oh .ios{left:calc(50% + 8px);width:214px;background:#fbfaf8;color:#141414;box-shadow:inset 0 0 0 1px #e4e2dc,0 6px 18px -12px rgba(0,0,0,.18)}
+.oh .note a{color:inherit;text-decoration:underline;text-underline-offset:2px}.oh .note a:hover{color:#141414}
+
+/* centre: a laptop screen with the notch prompter */
+.oh .mk{left:calc(50% - 636px);top:calc(560px - var(--oh-up,0px));width:820px;height:540px;scale:1.5524;transform-origin:0 0;padding:12px 12px 0;border-radius:28px 28px 0 0;background:#0c0c0e;box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.oh .mk::after{content:"";position:absolute;left:12px;right:12px;top:11px;height:2.5px;background:#0c0c0e;z-index:5;pointer-events:none}
+.oh .mk-screen{position:relative;width:100%;height:100%;border-radius:17px 17px 0 0;overflow:hidden;background:#9aa3ad url(img/wallpaper.jpg) center/cover;font-family:Inter,system-ui,sans-serif}
+.oh .mk-bar{position:absolute;left:0;right:0;top:-1px;height:23px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(128,134,145,.8);color:#fff;font-size:10.5px}
+.oh .mk-bar b{font-weight:600}
+.oh .mk-apple{width:9px;height:11px;background:#fff;border-radius:45% 45% 50% 50%}
+.oh .mk-bar em{margin-left:auto;font-style:normal;font-weight:500}
+.oh .mk-call{position:absolute;left:16%;right:16%;top:24%;bottom:-20px;border-radius:9px;background:#1d1d20;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 24px 50px -20px rgba(0,0,0,.6);overflow:hidden}
+.oh .mk-tb{height:20px;display:flex;gap:5px;align-items:center;padding:0 9px;border-bottom:1px solid rgba(255,255,255,.05)}
+.oh .mk-tb i{width:7px;height:7px;border-radius:50%;background:#55555a}
+.oh .mk-grid{position:absolute;inset:26px 6px 6px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px}
+.oh .mk-tile{position:relative;border-radius:6px;background:#2a2a2e;display:grid;place-items:center}
+.oh .mk-av{width:38px;height:38px;border-radius:50%;background:#4a4a50;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600}
+.oh .mk-av.mk-you{font-size:10px}
+.oh .mk-name{position:absolute;left:5px;bottom:5px;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.45);color:#fff;font-size:8.5px}
+.oh .mk-notch{position:absolute;left:50%;top:-2px;width:300px;transform:translateX(-50%);background:#000;border-radius:0 0 18px 18px;padding:20px 14px 12px;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.oh .mk-cam{position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#1d1d26;box-shadow:0 0 0 1px #0a0a0a}
+.oh .mk-view{height:72px;overflow:hidden;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.oh .mk-col{transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.oh .mk-col.snap,.oh .mk-col.snap .mk-line{transition:none!important}
+.oh .mk-line{height:24px;line-height:24px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:17.5px;letter-spacing:-.01em;color:#fff;opacity:.35;white-space:nowrap;transition:opacity .6s}
+.oh .mk-line.on{opacity:1}
+.oh .mk-ctrl{display:none;justify-content:center;gap:7px;margin-top:4px;padding-top:6px;border-top:1px solid rgba(255,255,255,.1)}
+.oh .mk-g{text-align:center}
+.oh .mk-g+.mk-g{padding-left:7px;border-left:1px solid rgba(255,255,255,.1)}
+.oh .mk-g small{display:block;font-size:5.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a8a90;margin-bottom:3px}
+.oh .mk-g>div{display:flex;gap:4px}
+.oh .mk-b{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:6px;font-weight:500;color:#e6e6ea;width:22px}
+.oh .mk-b i{width:18px;height:18px;border-radius:50%;background:#2a2a2e;display:grid;place-items:center;color:#fff}
+.oh .mk-b i svg{width:9px;height:9px}
+.oh .mk-b i b{font-size:7px;font-weight:700}.oh .mk-b i b span{font-size:5px}
+.oh .mk-b.on i{background:#7C5CFF;box-shadow:0 0 10px rgba(124,92,255,.6)}
+.oh .mk-fade{display:none;left:0;right:0;bottom:0;height:101px;background:linear-gradient(rgba(243,242,238,0),#f3f2ee 85%)}
+@keyframes oh-mk{from{opacity:0;transform:translateY(80px)}to{opacity:1;transform:none}}
+.oh .mk{animation:oh-mk 1.4s cubic-bezier(.2,.8,.2,1) .45s both}
+.oh .lines{left:calc(50% - 720px);top:0;width:1440px;height:1041px;pointer-events:none;overflow:visible}
+.oh .lines path{fill:none;stroke:#3a3936;stroke-width:2}
+.oh .lines .halo{stroke:rgba(255,255,255,.85);stroke-width:5}
+.oh .lines .end{fill:#7C5CFF;stroke:none;animation:oh-facein .6s ease 2.6s both}
+.oh .lines .pulse{stroke:#7C5CFF;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:26 600;animation:oh-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.6s infinite both}
+.oh .lines .pulse.r{animation-delay:4.4s}
+
+/* floating cards */
+.oh .card{position:absolute;border-radius:24px;background:#fdfdfc;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.035),0 22px 40px -22px rgba(40,35,25,.28)}
+.oh .cardL{left:calc(50% - 610px);top:264px;width:201px;height:197px;transform:rotate(-6deg)}
+.oh .cardR{left:calc(50% + 417px);top:300px;width:187px;height:185px;transform:rotate(8deg);border-radius:22px}
+.oh .wave{position:absolute;left:30px;top:31px;width:33px;height:33px;border-radius:50%;background:#efeeff;display:flex;align-items:center;justify-content:center;gap:2.4px}
+.oh .wave b{width:2px;border-radius:2px;background:#7C5CFF;animation:oh-eq 1.2s ease-in-out infinite}
+.oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:16px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
+.oh .notchico{position:absolute;left:27px;top:28px;width:46px;height:30px;border-radius:7px;background:#e9e8e4;overflow:hidden}
+.oh .notchico::before{content:"";position:absolute;left:9px;right:9px;top:0;height:14px;background:#111;border-radius:0 0 6px 6px}
+.oh .notchico::after{content:"";position:absolute;left:14px;right:14px;top:5px;height:2px;background:#fff;border-radius:2px;box-shadow:0 4px 0 rgba(255,255,255,.4)}
+.oh .card h4{position:absolute;font-size:17.5px;line-height:20.5px;font-weight:500;letter-spacing:-.025em;color:#151515}
+.oh .card p{position:absolute;font-size:13.5px;line-height:17px;color:#8c8b88;letter-spacing:-.01em}
+.oh .cardL h4{left:31px;top:83px}.oh .cardL p{left:31px;top:128px}
+.oh .cardR h4{left:27px;top:81px}.oh .cardR p{left:25px;top:129px}
+.oh .float{position:absolute;inset:0;border-radius:inherit}
+/* side cards keep their earlier size while the rest of the stage shrinks */
+.oh .cardL,.oh .cardR{scale:1.18}
+
+.oh .note{left:0;right:0;top:calc(456px - var(--oh-up,0px));text-align:center;font-size:12.5px;color:#8b8a87;letter-spacing:-.005em;animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .95s both}
+
+/* pieces that don't fully fit the window are hidden, not cropped */
+.oh .gone{visibility:hidden}
+.oh.no-l .lines .l,.oh.no-r .lines .r{display:none}
+
+/* badge */
+.oh .badge{left:calc(50% + 545px);top:165px;width:90px;height:90px}
+.oh .badge .ring{width:90px;height:90px;animation:oh-spin 22s linear infinite}
+.oh .badge text{font-family:Inter,sans-serif;font-size:8.6px;font-weight:600;letter-spacing:.2em;fill:#232323}
+.oh .badge .star{position:absolute;left:30.5px;top:30.5px;width:29px;height:29px}
+
+/* corners */
+.oh .tl-line{left:84px;top:731px;width:29px;height:2px;background:#d4d2cc;border-radius:1px}
+.oh .trusted{left:84px;top:747px;font-size:15.5px;line-height:19.5px;color:#7d7c78;letter-spacing:-.01em}
+.oh .checks{left:84px;top:803px;display:flex;gap:8px}
+.oh .checks span{height:30px;padding:0 13px;border-radius:15px;background:#fbfaf8;box-shadow:inset 0 0 0 1px #e4e2dc;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:#2a2a2a}
+.oh .checks span::before{content:"✓";color:#7C5CFF;font-weight:600}
+.oh .br-star{left:1271px;top:771px;width:22px;height:24px}
+.oh .br-line{left:1224px;top:814px;width:28px;height:2px;background:#d4d2cc;border-radius:1px}
+.oh .calm{left:1270px;top:810px;font-size:16.2px;line-height:18.5px;color:#7d7c78;letter-spacing:-.01em}
+
+/* motion */
+@keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:none}}
+@keyframes oh-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes oh-head{from{opacity:0;transform:translateY(70px) scale(.96);filter:grayscale(1) blur(14px)}to{opacity:1;transform:none;filter:grayscale(1)}}
+@keyframes oh-popL{from{opacity:0;transform:rotate(-16deg) translate(-30px,20px) scale(.86);filter:blur(8px)}to{opacity:1;transform:rotate(-6deg);filter:none}}
+@keyframes oh-popR{from{opacity:0;transform:rotate(18deg) translate(30px,20px) scale(.86);filter:blur(8px)}to{opacity:1;transform:rotate(8deg);filter:none}}
+@keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
+@keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
+@keyframes oh-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
+@keyframes oh-spin{to{transform:rotate(360deg)}}
+@keyframes oh-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
+@keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+@keyframes oh-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes oh-ringin{from{transform:translateY(60px) scale(.72)}to{transform:none}}
+@keyframes oh-facein{from{opacity:0}to{opacity:1}}
+
+.oh .in-nav{animation:oh-drop .8s cubic-bezier(.2,.8,.2,1) .1s both}
+.oh .h1 .l1{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .25s both}
+.oh .h1 .l2{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) .42s both}
+.oh .sub{animation:oh-rise .9s cubic-bezier(.2,.8,.2,1) .62s both}
+.oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .78s both}
+.oh .ios{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) .86s both}
+.oh .cardL{animation:oh-popL 1.1s cubic-bezier(.2,1.25,.35,1) 1.05s both}
+.oh .cardR{animation:oh-popR 1.1s cubic-bezier(.2,1.25,.35,1) 1.2s both}
+.oh .cardL .float{animation:oh-floatA 6s ease-in-out 2.2s infinite}
+.oh .cardR .float{animation:oh-floatB 6.8s ease-in-out 2.6s infinite}
+.oh .lines .base{stroke-dasharray:var(--len);animation:oh-draw 1.3s cubic-bezier(.5,0,.2,1) 1.5s both}
+.oh .badge{animation:oh-pop .9s cubic-bezier(.2,1.3,.4,1) 1s both}
+.oh .badge .star,.oh .br-star{animation:oh-twinkle 4s ease-in-out 2s infinite}
+.oh .corner{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) 1.25s both}
+
+.oh.still *,.oh.still *::before{animation:none!important}
+.oh.still .lines .pulse{display:none}
+@media(prefers-reduced-motion:reduce){.oh *{animation:none!important}.oh .lines .end{fill:#7C5CFF;stroke:none;animation:oh-facein .6s ease 2.6s both}
+.oh .lines .pulse{display:none}}
+
+/* Phone: no scaling. The stage becomes a left-aligned column (like Moody's mobile hero),
+   with stacked full-width buttons and a smaller laptop cropped at the bottom. */
+.oh.phone{height:auto}
+.oh.phone .oh-stage{position:relative;transform:none;width:100%;height:auto;display:flex;flex-direction:column;padding:96px 20px 0}
+.oh.phone :is(.menu,.cardL,.cardR,.badge,.lines){display:none}
+.oh.phone .logo{left:20px;top:22px}
+.oh.phone .app{right:20px;top:18px}
+.oh.phone :is(.h1,.sub,.btn,.note,.mk){position:relative;left:auto;right:auto;top:auto}
+.oh.phone .h1{scale:none;text-align:left}
+.oh.phone .h1 :is(.l1,.l2){font-size:46px;line-height:46px;transform:none;letter-spacing:-.04em;word-spacing:0}
+.oh.phone .sub{margin-top:18px;text-align:left;font-size:16px;line-height:23px}
+.oh.phone .sub br{display:none}
+.oh.phone .btn{width:100%;margin-top:22px}
+.oh.phone .ios{margin-top:10px}
+.oh.phone .note{margin-top:14px;text-align:left}
+.oh.phone .mk{margin:40px 0 -300px calc(50% - 254px);scale:.62;flex:none}
+.oh.phone .mk-fade{height:90px}

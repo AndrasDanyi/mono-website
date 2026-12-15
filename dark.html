@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mono Teleprompter: your script under your Mac's camera</title>
+<meta name="description" content="Mono puts your script right under your Mac's camera and scrolls as you speak. Keep eye contact on calls, demos and recordings. Free for 7 days.">
+<meta property="og:title" content="Mono Teleprompter">
+<meta property="og:description" content="Your script under your Mac's camera, scrolling as you speak.">
+<meta property="og:url" content="https://monoteleprompter.com">
+<meta property="og:image" content="https://monoteleprompter.com/img/prompter-notch-with-controls.png">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desk.css?v=2">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="features.css?v=11">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0b0b0d;--bg2:#111114;--card:#16161a;
+  --ink:#f3f3f5;--muted:#9b9ba3;--faint:#6b6b73;--line:#25252b;
+  --accent:#f2f2f2;--brand:#7C5CFF;--accent-ink:#d4d4d8;
+  --mono:'SF Mono',ui-monospace,SFMono-Regular,'JetBrains Mono',Menlo,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--accent-ink);text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+h1,h2,h3{font-family:var(--mono);letter-spacing:-.03em;line-height:1.1;font-weight:700}
+h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin:.6rem 0 .8rem}
+.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);max-width:56ch}
+.center{text-align:center}.center .lead{margin:0 auto}
+section{padding:110px 0}
+.head{margin-bottom:48px}
+
+.btn{display:inline-flex;align-items:center;gap:.55rem;background:var(--brand);color:#fff;font-weight:600;padding:.85rem 1.4rem;border-radius:999px;transition:transform .15s,box-shadow .15s;box-shadow:0 8px 30px rgba(124,92,255,.35)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 36px rgba(124,92,255,.5)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:#3a3a42}
+.btn.sm{padding:.55rem 1rem;font-size:.9rem;box-shadow:none}
+
+#nav{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.72);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+#nav.scrolled{border-bottom-color:var(--line)}
+#nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-weight:700;color:var(--ink);font-size:1.05rem}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(255,255,255,.5)}
+.links{display:flex;align-items:center;gap:1.6rem;font-size:.92rem}
+.links a:not(.btn){color:var(--muted)}
+.links a:not(.btn):hover{color:var(--ink)}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+
+.hero{padding:36px 0 20px;text-align:center;position:relative}
+.hero::before{content:"";position:absolute;inset:-200px 0 auto;height:700px;background:radial-gradient(ellipse 50% 50% at 50% 40%,rgba(255,255,255,0.11),transparent 70%);pointer-events:none;z-index:-1}
+.hero h1{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:.9rem auto .5rem}
+.hero h1 em{font-style:normal;color:var(--accent-ink)}
+.hero .lead{margin:0 auto 1.3rem;font-size:1.02rem;max-width:62ch}
+.ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.micro{margin-top:.8rem;font-size:.85rem;color:var(--faint);font-family:var(--mono)}
+.micro span{margin:0 .5rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:.35rem .9rem;font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+.pill b{width:7px;height:7px;border-radius:50%;background:#d4d4d8;box-shadow:0 0 10px #d4d4d8}
+
+
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.tile h3{font-size:1.25rem;margin:.5rem 0 .45rem}
+.tile p{color:var(--muted);font-size:.95rem;max-width:44ch}
+.t-wide{grid-column:span 4}.t-narrow{grid-column:span 2}.t-half{grid-column:span 3}.t-third{grid-column:span 2}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.tile .phone{margin:24px auto -60px;width:62%;max-width:240px;border-radius:28px;border:1px solid #2c2c33}
+.tile .notch-shot{margin:auto -28px -28px;padding-top:24px;width:calc(100% + 56px);max-width:none}
+.wave{display:flex;align-items:center;gap:4px;height:70px;margin-top:auto;padding-top:24px}
+.wave i{flex:1;background:var(--accent);border-radius:3px;opacity:.85;animation:w 1.2s ease-in-out infinite}
+@keyframes w{0%,100%{height:18%}50%{height:90%}}
+.share{margin-top:auto;padding-top:24px;display:flex;gap:12px}
+.share div{flex:1;border-radius:12px;border:1px solid var(--line);padding:14px;font-family:var(--mono);font-size:.75rem;background:var(--bg2)}
+.share div b{display:block;color:var(--ink);font-size:.8rem;margin-bottom:8px}
+.share .bar,.share .ghostbar{display:block;height:8px;border-radius:4px;margin-bottom:6px}
+.share .bar{background:var(--accent)}
+.share .ghostbar{border:1px dashed #3a3a42}
+.keys{margin-top:auto;padding-top:24px;display:flex;gap:8px;flex-wrap:wrap}
+.keys kbd{font-family:var(--mono);font-size:.85rem;padding:.4rem .65rem;border-radius:8px;background:var(--bg2);border:1px solid var(--line);border-bottom-width:3px;color:var(--ink)}
+@media(max-width:860px){.t-wide,.t-narrow,.t-half,.t-third{grid-column:span 6}}
+
+.moments{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.moment{border:1px solid var(--line);border-radius:20px;padding:32px;background:linear-gradient(180deg,var(--card),var(--bg2))}
+.moment .n{font-family:var(--mono);color:var(--accent-ink);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.moment blockquote{font-style:italic;color:var(--faint);margin:.9rem 0;font-size:.95rem;border-left:2px solid var(--line);padding-left:12px}
+.moment h3{font-size:1.3rem;margin-bottom:.5rem}
+.moment p{color:var(--muted);font-size:.95rem}
+@media(max-width:760px){.moments{grid-template-columns:1fr}}
+
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.f{background:var(--bg);padding:26px 22px}
+.f svg{width:22px;height:22px;stroke:var(--accent-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.f h3{font-size:.98rem;margin-bottom:.35rem;letter-spacing:-.01em}
+.f p{color:var(--muted);font-size:.88rem;line-height:1.5}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr}}
+
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.split ul{list-style:none;margin-top:1.6rem}
+.split li{padding:.7rem 0;border-top:1px solid var(--line);color:var(--muted);display:flex;gap:.8rem}
+.split li::before{content:"→";color:var(--accent-ink);font-family:var(--mono)}
+.split .frame{border-radius:16px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.5)}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
+
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.a{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card)}
+.a h3{font-size:1.05rem;margin-bottom:.4rem}
+.a p{color:var(--muted);font-size:.92rem}
+@media(max-width:860px){.aud{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.aud{grid-template-columns:1fr}}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:880px;margin:0 auto}
+.plan{border:1px solid var(--line);border-radius:22px;padding:34px;background:var(--card);display:flex;flex-direction:column}
+.plan.hl{border-color:rgba(255,255,255,0.275);background:linear-gradient(180deg,rgba(255,255,255,0.06),var(--card) 55%)}
+.plan .name{font-family:var(--mono);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.plan .price{font-family:var(--mono);font-size:3rem;font-weight:700;letter-spacing:-.04em;margin-top:.6rem}
+.plan .price small{font-size:1rem;color:var(--muted);font-weight:500;letter-spacing:0}
+.plan .sub{color:var(--muted);font-size:.92rem;margin-bottom:1.4rem}
+.plan ul{list-style:none;margin-bottom:1.8rem;flex:1}
+.plan li{padding:.45rem 0;font-size:.93rem;display:flex;gap:.6rem}
+.plan li::before{content:"✓";color:var(--accent-ink);font-weight:700}
+.plan .btn{justify-content:center}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.compare{max-width:880px;margin:56px auto 0;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:.93rem}
+.compare .row{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}
+.compare .row:first-child{border-top:none;background:var(--bg2);font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.compare .row div{padding:14px 18px}
+.compare .row div:last-child{background:rgba(255,255,255,0.03)}
+.compare .row div:nth-child(2){color:var(--muted)}
+@media(max-width:560px){.compare{font-size:.84rem}.compare .row div{padding:12px 10px}}
+
+.band{border:1px solid var(--line);border-radius:24px;padding:48px;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,0.09),transparent 50%),var(--card);display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.band .lead{margin-bottom:1.6rem}
+.band .teams{border-left:1px solid var(--line);padding-left:40px}
+.band h3{font-size:1.3rem;margin:.6rem 0 .5rem}
+.band p{color:var(--muted);font-size:.95rem}
+@media(max-width:820px){.band{grid-template-columns:1fr;padding:32px}.band .teams{border-left:none;border-top:1px solid var(--line);padding:32px 0 0}}
+
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:600;display:flex;justify-content:space-between;gap:1rem;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--accent-ink);font-size:1.3rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 22px;max-width:65ch}
+
+.final{text-align:center;padding:120px 0 130px;position:relative}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 40% 50% at 50% 50%,rgba(255,255,255,0.09),transparent 70%);z-index:-1}
+.final h2{font-size:clamp(2rem,5.5vw,3.4rem);max-width:18ch;margin:0 auto 1rem}
+.final .lead{margin:0 auto 2rem}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.88rem;color:var(--faint)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .fl{display:flex;gap:1.3rem;flex-wrap:wrap}
+footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.wave i{animation:none;height:50%}html{scroll-behavior:auto}}
+
+/* video-style hero */
+.vhero{position:relative;margin:0 12px;border-radius:28px;overflow:hidden;height:min(calc(100vh - 76px),880px);min-height:560px;background:#f3f2ee;color:#111113;isolation:isolate}
+.vh-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.vh-stage{position:absolute;inset:-4%;animation:drift 22s ease-in-out infinite alternate;transform-origin:70% 10%}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.07) translate(-1.5%,1%)}}
+.vh-band{position:absolute;left:0;right:0;top:0;height:9%;background:linear-gradient(#1a1a1c,#0b0b0c 70%,#000);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.vh-cam{position:absolute;left:69%;top:62%;width:1.1vw;height:1.1vw;max-width:16px;max-height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b2b33,#050507 70%);transform:translate(-50%,-50%);box-shadow:0 0 0 2px #0d0d0f}
+.vh-notch{position:absolute;left:69%;top:9%;transform:translateX(-50%);width:min(50vw,900px);height:33%;background:#000;border-radius:0 0 2.4vw 2.4vw;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.vh-notch::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#000 0,transparent 22%,transparent 62%,#000 100%)}
+.vh-col{position:absolute;left:0;right:0;top:0;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:800;font-size:clamp(14px,1.75vw,34px);line-height:1;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.vh-line{height:1.75em;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#fff;opacity:.28;filter:blur(2.5px);transition:opacity .9s,filter .9s}
+.vh-line.on{opacity:1;filter:none}
+.vh-line.next{opacity:.55;filter:blur(1px)}
+.vh-glow{position:absolute;left:69%;top:46%;width:70vw;height:50%;transform:translateX(-50%);background:radial-gradient(ellipse 40% 30% at 50% 10%,rgba(0,0,0,.18),transparent 70%),radial-gradient(ellipse 22% 16% at 50% 4%,rgba(124,92,255,.22),transparent 70%);filter:blur(14px)}
+.vh-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(transparent 70%,rgba(243,242,238,.8) 100%)}
+.vh-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:36px;padding-bottom:56px}
+.vh-content h1{font-size:clamp(2rem,3.6vw,3.6rem);line-height:1.05;letter-spacing:-.04em;max-width:22ch}
+.vh-lead{margin-top:1.2rem;color:#55555c;font-family:var(--mono);font-size:clamp(.95rem,1.3vw,1.12rem);max-width:38ch;line-height:1.65}
+.vhero .ctas{justify-content:flex-start}
+.vh-checks{list-style:none;margin-top:1.3rem;font-family:var(--mono);font-size:.88rem;color:#55555c;display:flex;flex-direction:column;gap:.35rem}
+.vh-checks li::before{content:"✓";margin-right:.6rem;color:#111113}
+.vhero .btn.ghost{color:#111113;border-color:rgba(0,0,0,.18)}.vhero .btn.ghost:hover{border-color:rgba(0,0,0,.4)}
+.vhero .btn{box-shadow:0 10px 30px rgba(124,92,255,.3)}.vhero .btn.ghost{box-shadow:none}
+.try{padding-top:90px}
+@media(max-width:760px){
+  .vhero{margin:0 8px;border-radius:20px;height:auto;min-height:640px}
+  .vh-notch{left:50%;width:120vw;height:34%}.vh-cam,.vh-glow{left:50%}
+  .vh-col{font-size:4.2vw}
+  .vh-shade{background:linear-gradient(transparent 20%,rgba(243,242,238,.8) 45%,rgba(243,242,238,.97) 100%)}
+  .vh-content{padding-top:62%;gap:28px;justify-content:flex-end}
+}
+.vh-col.snap,.vh-col.snap .vh-line{transition:none!important}
+@media(prefers-reduced-motion:reduce){.vh-stage{animation:none}.vh-col{transition:none}}
+.logo .mark{width:22px;height:22px;flex:none}.logo .mk-g{fill:#3a3a42}.logo .wm{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.07em;text-transform:lowercase}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <a class="logo" href="#home" aria-label="Mono"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="14.5" width="80" height="15" rx="7.5" class="mk-g"/><rect x="0" y="42.5" width="100" height="15" rx="7.5" fill="#7C5CFF"/><rect x="17" y="70.5" width="66" height="15" rx="7.5" class="mk-g"/></svg><span class="wm">mono</span></a>
+  <nav class="menu"><a href="#home">Home</a><a href="#features">Features</a><a href="#try">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <div class="get">
+    <button class="get-btn" type="button" aria-haspopup="true" aria-expanded="false">Get Mono <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button>
+    <div class="get-menu" role="menu">
+      <a role="menuitem" href="https://apps.apple.com/app/id6835562470"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span><b>Mono for Mac</b><small>Mac App Store</small></span></a>
+      <a role="menuitem" href="https://apps.apple.com/app/id6835562470"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>Mono for iPhone</b><small>App Store</small></span></a>
+    </div>
+  </div>
+</header>
+
+<section class="film" id="home" aria-label="Mono: what it does">
+  <div class="film-run">
+    <span class="film-anchor" id="features" aria-hidden="true"></span>
+    <div class="film-frame">
+      <img class="film-poster" src="video/features-first.jpg" alt="" aria-hidden="true">
+      <video muted playsinline preload="auto" disablepictureinpicture data-lg="video/features.mp4" data-sm="video/features-720.mp4" data-lg-rev="video/features-rev.mp4" data-sm-rev="video/features-rev-720.mp4" aria-label="Mono on a MacBook: the prompter under the notch, the script editor, the recorder, a video call where only you see the script, voice follow, talking points and the controls"></video>
+      <div class="film-shade" aria-hidden="true"></div>
+      <div class="film-intro hero">
+        <h1><span class="l1">Your script,</span><span class="l2">only visible to you.</span></h1>
+        <p class="sub">For presentations, meetings and recordings. <br>Under your Mac's camera and scrolls as you speak, so you never lose eye contact.</p>
+        <div class="ctas">
+          <a class="btn go" href="https://apps.apple.com/app/id6835562470"><svg class="ap" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg>Download for Mac</a>
+          <a class="btn ios" href="https://apps.apple.com/app/id6835562470"><svg class="ap" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg>Download for iPhone</a>
+        </div>
+        <p class="note">Free for 7 days &middot; No payment to start &middot; <a href="#try">Try it live</a></p>
+      </div>
+      <div class="film-cap" data-hold="1.6,3.2"><small>01 / Under the notch</small><h3>Your script, <i>right under the camera.</i></h3><p>The prompter hangs from the notch, inches from the lens, so your eyes stay where people can see them.</p></div>
+      <div class="film-cap" data-hold="4.4,7.6"><small>02 / Script editor</small><h3>Paste it, write it, <i>start.</i></h3><p>Drop in a script or type one. Split it into parts and jump between them as you go.</p></div>
+      <div class="film-cap" data-hold="8.6,11.0"><small>03 / Recorder</small><h3>Record yourself <i>reading.</i></h3><p>Camera, mic and screen, with your script right where you're looking.</p></div>
+      <div class="film-cap" data-hold="12.2,16.6"><small>04 / Private</small><h3>Nobody on the call <i>can see it.</i></h3><p>Mono stays out of screen shares, recordings and screenshots. Only you see your script.</p></div>
+      <div class="film-cap" data-hold="17.9,20.0"><small>05 / Voice follow</small><h3>It scrolls <i>as you speak.</i></h3><p>Mono listens and keeps your place. Pause, take a breath, ad lib. It waits for you.</p></div>
+      <div class="film-cap" data-hold="20.6,24.4"><small>06 / Talking points</small><h3>Or just <i>talking points.</i></h3><p>A few keywords per section. They tick off as you say them, and Mono moves on with you.</p></div>
+      <div class="film-cap" data-hold="25.0,29.0"><small>07 / Make it yours</small><h3>Make it <i>yours.</i></h3><p>Text size, speed, width and colour, all right from the notch.</p></div>
+      <div class="film-cap" data-hold="29.6,33.4"><small>08 / Anywhere</small><h3>Put it <i>anywhere.</i></h3><p>Keep it in the notch, or drag it off as a floating window. Works on any Mac and on external displays.</p></div>
+      <ol class="film-nav" aria-hidden="true"><li>Notch</li><li>Editor</li><li>Recorder</li><li>Private</li><li>Voice follow</li><li>Talking points</li><li>Style</li><li>Anywhere</li></ol>
+    </div>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Try it</span>
+      <h2>Go ahead, it's live</h2>
+      <p class="lead">This is the real controls tray. Press Voice, scroll the text, switch scripts, close it into the notch.</p>
+    </div>
+    <div class="mac-wrap reveal" id="mac-demo">
+      <div class="mac">
+        <div class="lid"><div class="display">
+          <div class="menubar"><div class="l"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg><span>Meeting</span><span>File</span><span>Edit</span><span>View</span><span>Window</span></div><div class="r"><span>100%</span><span class="clk"></span></div></div>
+          <div class="call">
+            <div class="call-bar"><i style="background:#5a5a60"></i><i style="background:#5a5a60"></i><i style="background:#5a5a60"></i><span class="t">Weekly sync</span></div>
+            <div class="tiles">
+              <div class="tile2"><span class="av" style="background:#52525b">P</span><span class="nm">Priya</span></div>
+              <div class="tile2"><span class="av" style="background:#3f3f46">T</span><span class="nm">Tom</span></div>
+              <div class="tile2"><span class="av" style="background:#71717a">D</span><span class="nm">Dana</span></div>
+              <div class="tile2 you"><button class="cam-btn">Turn on your camera</button><span class="nm">You</span></div>
+            </div>
+            <div class="call-tools"><span></span><span></span><span></span><span class="end"></span></div>
+          </div>
+          <div class="notch"><i class="wake"></i></div>
+          <div class="pp">
+            <div class="pp-text">
+              <div class="pp-head"></div>
+              <div class="pp-view"><div class="pp-col"></div></div>
+              <div class="pp-level"></div>
+              <button class="pp-x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="pp-tray">
+            <div class="grp"><span class="grp-l">SCRIPT</span><div class="grp-b">
+              <button class="tb" data-act="top"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></svg></span>Top</button>
+              <button class="tb" data-act="voice"><span class="c"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 9a2 2 0 0 1 4 0"/></svg></span>Voice</button>
+              <button class="tb" data-act="scripts"><span class="c"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg></span>Scripts</button>
+            </div></div>
+            <div class="grp"><span class="grp-l">DESIGN</span><div class="grp-b">
+              <button class="tb" data-act="text"><span class="c"><span class="aa">A<small>A</small></span></span>Text</button>
+            </div></div>
+            <div class="grp"><span class="grp-l">WINDOW</span><div class="grp-b">
+              <button class="tb" data-act="hide"><span class="c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M4 4l16 16"/></svg></span>Hide</button>
+              <button class="tb" data-act="remote"><span class="c"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><i class="dot"></i></span>Remote</button>
+              <button class="tb" data-act="more"><span class="c"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="18" cy="12" r=".6"/></svg></span>More</button>
+              <button class="tb" data-act="close"><span class="c"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Close</button>
+            </div></div>
+          </div>
+            <button class="pp-corner pp-gear" data-act="tray" aria-label="Show or hide the controls"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+            <button class="pp-corner pp-resize" aria-label="Resize"><svg viewBox="0 0 24 24"><path d="M8 8l9 9M17 10v7h-7"/></svg></button>
+            <div class="pp-grip"></div>
+          </div>
+          <div class="pp-pop"></div>
+        </div></div>
+        <div class="base"></div>
+      </div>
+      <p class="mac-hint"><b>It's live.</b> Press Voice, scroll the text, try Scripts, or hit Close and tap the notch.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="more">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">And also</span>
+      <h2>The little things</h2>
+    </div>
+    <div class="bento">
+      <div class="tile t-half reveal">
+        <span class="tag">iPhone remote</span>
+        <h3>Control it from your phone</h3>
+        <p>Scan a code and your iPhone becomes a remote. Play, pause, jump between parts, no app to install.</p>
+        <img class="phone" src="img/phone-remote.png" alt="Mono's iPhone remote">
+      </div>
+      <div class="tile t-half reveal">
+        <span class="tag">Shortcuts</span>
+        <h3>Never touch the mouse</h3>
+        <p>Global shortcuts work from any app: next part, back to start, pause.</p>
+        <div class="keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>→</kbd><kbd>←</kbd></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">In practice</span>
+      <h2>Built for the way you actually talk</h2>
+      <p class="lead">Four moments everyone who presents on camera knows.</p>
+    </div>
+    <div class="moments">
+      <div class="moment reveal">
+        <span class="n">01 · Before you start</span>
+        <blockquote>"The call starts in ten minutes and my notes are a mess."</blockquote>
+        <h3>Paste it and go</h3>
+        <p>Paste a script, drop in a text file, or jot a few talking points. Split it into parts in seconds and hit start.</p>
+      </div>
+      <div class="moment reveal">
+        <span class="n">02 · While you talk</span>
+        <blockquote>"I looked down for the next number and lost the room."</blockquote>
+        <h3>Keep your eyes up</h3>
+        <p>The line you're on sits by the lens and moves with your voice. The lines around it fade so your eye always knows where to land.</p>
+      </div>
+      <div class="moment reveal">
+        <span class="n">03 · When plans change</span>
+        <blockquote>"Someone asked about pricing and I was still on the intro."</blockquote>
+        <h3>Go off script, come back</h3>
+        <p>Jump straight to any part from the prompter or your phone. When you're done, pick up right where you left off.</p>
+      </div>
+      <div class="moment reveal">
+        <span class="n">04 · When you share your screen</span>
+        <blockquote>"Wait, could everyone see my notes the whole time?"</blockquote>
+        <h3>Only you see it</h3>
+        <p>Mono hides itself from screen sharing, so you can present your slides with your notes still right there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">The editor</span>
+      <h2>Write it, shape it, start it</h2>
+      <p class="lead">A calm editor for scripts and talking points, with word counts and read times so you know how long you'll talk before you start.</p>
+      <ul>
+        <li>Full scripts or keyword talking points</li>
+        <li>Split into parts, reorder, merge</li>
+        <li>Per-section timers for tight agendas</li>
+        <li>Everything saved on your Mac</li>
+      </ul>
+    </div>
+    <div class="frame reveal"><img src="img/talking-points-editor.jpg" alt="Mono's editor showing talking points with keywords and timers" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Details</span>
+      <h2>Everything you need to never lose your place</h2>
+    </div>
+    <div class="fgrid reveal">
+      <div class="f"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Voice activated</h3><p>Scrolls at your pace, stops when you stop.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg><h3>Hidden from shares</h3><p>Invisible in screen shares and recordings.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><h3>At your camera</h3><p>Sits under the notch, by the lens.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><h3>Floating window</h3><p>Drag and resize it anywhere.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg><h3>Talking points</h3><p>Keywords that move on as you cover them.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><h3>Section timers</h3><p>Know when to wrap up each part.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>iPhone remote</h3><p>Control it from your phone's browser.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><h3>Jump to any part</h3><p>Skip ahead or go back in one tap.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><h3>Text your way</h3><p>Size, color, background, focus dimming.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3>Many languages</h3><p>Voice follow in the language you speak.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><h3>Private</h3><p>Scripts and voice stay on your Mac.</p></div>
+      <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Import text</h3><p>Drop in a text file to make a script.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>For anyone who talks for work</h2>
+    </div>
+    <div class="aud">
+      <div class="a reveal"><h3>Sales &amp; customer calls</h3><p>Hit every point of the demo without reading off a second screen.</p></div>
+      <div class="a reveal"><h3>Founders</h3><p>Pitches, investor updates and launch videos that sound like you.</p></div>
+      <div class="a reveal"><h3>Creators</h3><p>Record YouTube and course videos in fewer takes.</p></div>
+      <div class="a reveal"><h3>Teachers &amp; coaches</h3><p>Run a live class with your lesson plan right at the lens.</p></div>
+      <div class="a reveal"><h3>Remote teams</h3><p>Stand-ups, all-hands and reviews with your notes in reach.</p></div>
+      <div class="a reveal"><h3>Job seekers</h3><p>Keep your stories and questions close in video interviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Try it for a week. Then decide.</h2>
+      <p class="lead">Every feature is open for 7 days, no payment needed. After that, pay once for the Mac, or get Mac and iPhone together.</p>
+    </div>
+    <div class="plans">
+      <div class="plan hl reveal">
+        <span class="name">Mono for Mac</span>
+        <div class="price">$39.99 <small>once</small></div>
+        <p class="sub">Yours forever. No subscription.</p>
+        <ul>
+          <li>Everything on the Mac</li>
+          <li>Free updates</li>
+          <li>7-day free trial first</li>
+        </ul>
+        <a class="btn" href="https://apps.apple.com/app/id6835562470">Start free trial</a>
+      </div>
+      <div class="plan reveal">
+        <span class="name">Mono Pro · Mac + iPhone</span>
+        <div class="price">$29.99 <small>/ year</small></div>
+        <p class="sub">Or $6.99 a month, or $59.99 once.</p>
+        <ul>
+          <li>Mono for Mac, included</li>
+          <li>Mono for iPhone with camera recording</li>
+          <li>One purchase, both devices</li>
+        </ul>
+        <a class="btn ghost" href="https://apps.apple.com/app/id6835562470">Get Mono Pro</a>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <div class="row"><div></div><div>Typical apps</div><div>Mono</div></div>
+      <div class="row"><div>Price</div><div>$10 to $20 a month</div><div>$39.99 once</div></div>
+      <div class="row"><div>Try before you pay</div><div>Limited, or not at all</div><div>7 days, everything</div></div>
+      <div class="row"><div>Your scripts</div><div>In the cloud</div><div>On your Mac</div></div>
+      <div class="row"><div>Support</div><div>Ticket queue</div><div>Straight from the maker</div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="band reveal">
+      <div>
+        <span class="eyebrow">Also on iPhone</span>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Film yourself with the script on screen</h2>
+        <p class="lead">Mono for iPhone puts your script over the front camera and records as you read. Same voice follow, made for vertical video.</p>
+        <a class="btn ghost" href="https://apps.apple.com/app/id6835562470">Get Mono for iPhone</a>
+      </div>
+      <div class="teams">
+        <span class="eyebrow">For teams</span>
+        <h3>Mono for your whole team</h3>
+        <p>Rolling it out to sales, support or product? Write to <a href="mailto:hello@monoteleprompter.com">hello@monoteleprompter.com</a> and we'll set you up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head center reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Is it a one-time price or a subscription?</summary><p>Your choice. Mono for Mac is $39.99 once and it's yours. If you also want the iPhone app, Mono Pro covers both for $29.99 a year, $6.99 a month, or $59.99 once.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Download Mono and start the trial from inside the app. You get every feature for 7 days with no payment needed. When the week is up, buy it if you want to keep it.</p></details>
+      <details><summary>Can people see my script when I share my screen?</summary><p>No. Mono hides itself from screen sharing, screenshots and screen recordings, so Zoom, Meet, Teams and the rest only see your slides and your face.</p></details>
+      <details><summary>My Mac doesn't have a notch. Does it still work?</summary><p>Yes. On Macs without a notch the prompter sits at the top center of the screen, right under the camera. You can also switch to a floating window and put it anywhere.</p></details>
+      <details><summary>Does it work with an external monitor or webcam?</summary><p>Yes. Use the floating window and drag it right under your external camera, on whichever display it's mounted on.</p></details>
+      <details><summary>What if I lose my place?</summary><p>Voice follow keeps track of where you are as you talk. If you jump around, use the part list, the keyboard shortcuts, or your phone to get straight to the right spot.</p></details>
+      <details><summary>Will background noise mess up voice follow?</summary><p>Mono follows your words, not just sound, so normal background noise is fine. You can pick which microphone it listens to, and you can always scroll manually instead.</p></details>
+      <details><summary>Can I control the scroll speed?</summary><p>Yes. Let your voice drive it, or turn voice follow off and set the speed yourself.</p></details>
+      <details><summary>Is my script or my voice sent anywhere?</summary><p>No. Your scripts are stored on your Mac and speech is recognized on the device.</p></details>
+      <details><summary>Which Macs are supported?</summary><p>Any Mac running macOS 15 Sequoia or later.</p></details>
+      <details><summary>Is there a Windows version?</summary><p>Not right now. Mono is made for Mac and iPhone.</p></details>
+      <details><summary>Something isn't working. Who do I talk to?</summary><p>Me, the person who builds it. Email <a href="mailto:hello@monoteleprompter.com">hello@monoteleprompter.com</a> and you'll get a real answer.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap reveal">
+    <h2>Say what you mean. Looking right at them.</h2>
+    <p class="lead">Free for 7 days. Then $39.99, once.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6835562470">Download on the Mac App Store</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Mono"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="14.5" width="80" height="15" rx="7.5" class="mk-g"/><rect x="0" y="42.5" width="100" height="15" rx="7.5" fill="#7C5CFF"/><rect x="17" y="70.5" width="66" height="15" rx="7.5" class="mk-g"/></svg><span class="wm">mono</span></a>
+    <div class="fl">
+      <a href="https://cassandrastudios.com/mono/privacy.html">Privacy</a>
+      <a href="https://cassandrastudios.com/mono/terms.html">Terms</a>
+      <a href="https://cassandrastudios.com/mono/contact.html">Support</a>
+      <a href="mailto:hello@monoteleprompter.com">Contact</a>
+    </div>
+    <span>&copy; 2026 Cassandra Studios</span>
+  </div>
+</footer>
+
+<script src="demo.js?v=2" defer></script>
+<script src="features.js?v=14" defer></script>
+<script src="desk.js?v=2" defer></script>
+<script>
+(()=>{const col=document.querySelector('.vh-col');if(!col)return;
+const ls=[...col.children],n=ls.length/2;let i=0;
+const lh=()=>ls[0].getBoundingClientRect().height;
+function show(){ls.forEach((l,k)=>{l.classList.toggle('on',k===i);l.classList.toggle('next',k===i+1)});col.style.transform=`translateY(${-(i-1)*lh()}px)`}
+show();
+setInterval(()=>{i++;show();if(i===n)setTimeout(()=>{col.classList.add('snap');i=0;show();col.offsetHeight;col.classList.remove('snap')},1250)},1900);
+addEventListener('resize',show)})();
+</script>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

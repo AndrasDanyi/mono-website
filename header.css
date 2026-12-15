@@ -1,0 +1,31 @@
+/* Sticky site header: light over the white hero, dark glass once you scroll into the page. */
+:where(.top *){box-sizing:border-box;margin:0;padding:0}
+/* sticky header */
+.top{position:fixed;left:0;right:0;top:0;z-index:50;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);font-family:Inter,system-ui,sans-serif;transition:background .3s,box-shadow .3s}
+.top.scrolled{background:rgba(14,14,13,.78);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.top a{color:inherit;text-decoration:none}
+.top .logo{display:flex;align-items:center;gap:9px;color:#f4f3ef}
+.top .logo .mark{width:24px;height:24px}.top .logo .mk-g{fill:#5d5c58}.top .logo .wm{font-size:20px}
+.top .menu{position:absolute;left:50%;transform:translateX(-50%);height:38px;display:flex;align-items:center;gap:2px;padding:0 4px;border-radius:19px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.top .menu a{height:30px;padding:0 15px;border-radius:15px;display:grid;place-items:center;font-size:13.4px;font-weight:500;color:#d9d7d1;letter-spacing:-.01em;transition:background .25s,color .25s}
+.top .menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.top .get{position:relative}
+.top .get-btn{height:38px;padding:0 16px 0 18px;border:0;border-radius:19px;background:#f4f3ef;color:#121212;font:500 13.5px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;cursor:pointer}
+.top .get-btn:hover{background:#fff}
+.top .chev{width:12px;height:12px;transition:transform .25s}
+.top .get.open .chev{transform:rotate(180deg)}
+.top .get-menu{position:absolute;right:0;top:calc(100% + 8px);width:236px;padding:6px;border-radius:16px;background:#1b1b1a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 48px -16px rgba(0,0,0,.7);opacity:0;visibility:hidden;translate:0 -6px;transition:opacity .2s,translate .2s,visibility .2s}
+.top .get.open .get-menu{opacity:1;visibility:visible;translate:0 0}
+.top .get-menu a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;color:#f4f3ef;transition:background .2s}
+.top .get-menu a:hover,.top .get-menu a:focus-visible{background:rgba(255,255,255,.07);outline:none}
+.top .get-menu .ico{width:20px;height:20px;flex:none;color:#a99bff}
+.top .get-menu b{display:block;font-size:14px;font-weight:500;letter-spacing:-.01em}
+.top .get-menu small{display:block;font-size:12px;color:#8d8b86;margin-top:1px}
+
+/* over the white hero (not scrolled yet) */
+.top:not(.scrolled) .logo{color:#111}.top:not(.scrolled) .logo .mk-g{fill:#cfcdc7}
+.top:not(.scrolled) .menu{background:#f8f7f4;box-shadow:inset 0 0 0 1px #e4e2dc,0 1px 2px rgba(0,0,0,.03)}
+.top:not(.scrolled) .menu a{color:#1b1b1b}.top:not(.scrolled) .menu a:hover{background:#ecebe6;color:#000}
+.top:not(.scrolled) .get-btn{background:#151515;color:#fff}.top:not(.scrolled) .get-btn:hover{background:#000}
+@media(max-width:900px){.top .menu{display:none}}
+@media(max-width:700px){.top{height:64px}}
