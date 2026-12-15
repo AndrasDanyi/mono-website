@@ -202,3 +202,5 @@
 .oh.phone .oh-stage{padding-top:96px}
 .oh.phone .btn.ios{background:#151517;border-color:#151517;color:#fff}
 .oh.phone .note{color:#5f5f66}
+/* the "Free for 7 days" line under the hero buttons is hidden everywhere */
+.oh .note{display:none}

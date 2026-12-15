@@ -51,9 +51,21 @@
 (() => {
   const n = document.querySelector('.ph-notch');
   if (!n) return;
-  new IntersectionObserver(es => {
-    document.documentElement.classList.toggle('notch-on', es[es.length - 1].isIntersecting);
-  }).observe(n);
+  // Worked out from where the notch is right now (not from change events), so turning the
+  // phone or resizing can never leave the header stuck hidden.
+  let q = 0;
+  const check = () => {
+    q = 0;
+    const r = n.getBoundingClientRect();
+    document.documentElement.classList.toggle('notch-on', r.height > 0 && r.bottom > 0);
+  };
+  const soon = () => { if (!q) q = requestAnimationFrame(check); };
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', soon);
+  addEventListener('orientationchange', () => setTimeout(check, 300));
+  addEventListener('pageshow', check);
+  new ResizeObserver(soon).observe(document.documentElement);
+  check();
 })();
 
 // The script window can be dragged around the screen (it may hang off the bottom).
