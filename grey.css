@@ -204,3 +204,12 @@
 .oh.phone .note{color:#5f5f66}
 /* the "Free for 7 days" line under the hero buttons is hidden everywhere */
 .oh .note{display:none}
+.oh .btn .ap{flex:none;width:15px;height:15px}
+.oh.phone .oh-stage{padding-bottom:48px}
+.oh.phone .sub{color:#3d3d44}
+/* phones: the two download buttons side by side */
+.oh.phone .oh-stage{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:10px}
+.oh.phone .oh-stage>:not(.btn){width:100%}
+.oh.phone .btn{flex:1 1 0;width:auto;min-width:0;margin-top:22px;padding:0 10px;font-size:14.5px;gap:7px}
+.oh.phone .btn .dl{white-space:pre}
+@media(max-width:439px){.oh.phone .btn .dl{display:none}.oh.phone .btn{font-size:15.5px}}
