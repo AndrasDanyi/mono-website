@@ -258,3 +258,6 @@ footer .co a{color:var(--muted)}footer .co a:hover{color:var(--ink)}
 .fm .fm-media{background-size:cover;background-position:center}
 .film.side .fm .fm-media video{background:transparent;transition:opacity .2s}
 .film.side .fm .fm-media video.wait{opacity:0}
+/* three plans: Monthly, Lifetime, Teams */
+.pr .pr-cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;gap:22px}
+@media(max-width:960px){.pr .pr-cards{grid-template-columns:1fr;max-width:420px}}
