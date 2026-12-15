@@ -34,7 +34,7 @@
 @media(max-width:900px){.film-nav{display:none}}
 /* tall screens: the whole picture as a 16:9 band, captions underneath */
 @media(max-aspect-ratio:1/1){
-  .film video,.film .film-poster{top:16vh;bottom:auto;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .film video,.film .film-poster{top:16vh;bottom:auto;height:auto;aspect-ratio:16/10;object-fit:cover}
   .film-shade{background:linear-gradient(rgba(11,11,13,0) 60%,rgba(11,11,13,.6))}
   .film-cap{left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 9vh);max-width:none}
   .film-intro{top:auto;bottom:calc(9vh + 20px);text-align:left;padding:0 20px}
@@ -82,7 +82,7 @@
 .film.rev .film-rev{opacity:1}
 .film:has(.film-intro.hero) .film-rev{transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
 .film:has(.film-intro.hero)[data-step="0"] .film-rev{transform:translateY(21vh)}
-@media(max-aspect-ratio:1/1){.film .film-rev{top:16vh;bottom:auto;height:auto;aspect-ratio:16/9}.film:has(.film-intro.hero)[data-step="0"] .film-rev{transform:translateY(34vh)}}
+@media(max-aspect-ratio:1/1){.film .film-rev{top:16vh;bottom:auto;height:auto;aspect-ratio:16/10}.film:has(.film-intro.hero)[data-step="0"] .film-rev{transform:translateY(34vh)}}
 /* quick fade for jumps from the menu */
 .page-veil{position:fixed;inset:0;z-index:40;background:#0b0b0d;opacity:0;pointer-events:none;transition:opacity .55s cubic-bezier(.4,0,.2,1)}
 .page-veil.on{opacity:1;transition:opacity .38s cubic-bezier(.4,0,.2,1)}

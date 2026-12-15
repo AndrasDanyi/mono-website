@@ -11,7 +11,7 @@
   const intro = root.querySelector('.film-intro');
   const caps = [...root.querySelectorAll('.film-cap')], ticks = [...root.querySelectorAll('.film-nav li')];
   const HOLDS = caps.map(c => c.dataset.hold.split(',').map(Number));
-  const END = 35.4, CATCH_UP = 2.5;   // playback rate when it has to cover more than one feature
+  const END = 32.8, CATCH_UP = 2.5;   // playback rate when it has to cover more than one feature
   const steps = caps.length + 2;      // intro, each feature, the closing shot
 
   v.src = innerWidth >= 1100 ? v.dataset.lg : v.dataset.sm;
@@ -29,7 +29,7 @@
   v.addEventListener('canplaythrough', loadRev, { once: true });
   setTimeout(loadRev, 4000);
   const FPS = 30, REWIND = 2.5;
-  const dur = () => v.duration || 35.6;
+  const dur = () => v.duration || 33;
   const revAt = t => Math.max(0, dur() - 1 / FPS - t);   // the reversed file's time for film time t
 
   // Where each step starts and stops in the film.
@@ -58,9 +58,11 @@
     if (r && r.step !== null) showStep(r.step);
   };
   const watch = () => {
-    if (rewinding && !rv.paused && root.classList.contains('rev')) {
+    if (rewinding && root.classList.contains('rev')) {
+      // Done when it reaches the target, when the reversed file runs out (going all the way back
+      // to the start), or, as a safety net, when it has taken much longer than it should.
       const t = dur() - 1 / FPS - rv.currentTime;
-      if (t <= rewinding.to + 0.02) finishRewind(rewinding.to);
+      if (t <= rewinding.to + 0.02 || rv.ended || performance.now() > rewinding.deadline) finishRewind(rewinding.to);
     }
     if (stopAt !== null) {
       if (fastUntil !== null && v.currentTime >= fastUntil - 0.05) {
@@ -105,7 +107,7 @@
       const to = endOf(next);
       if (rv.readyState >= 2 && v.currentTime - to > 0.05) {
         caps.forEach(c => c.classList.remove('on'));
-        rewinding = { to, step: next };
+        rewinding = { to, step: next, deadline: performance.now() + ((v.currentTime - to) / REWIND) * 1000 + 1500 };
         rv.currentTime = revAt(v.currentTime);
         rv.playbackRate = REWIND;
         rv.addEventListener('seeked', () => {
