@@ -22,7 +22,15 @@
         const r = c.play(); if (r) r.catch(() => {});   // plays once and holds on its last frame
       } else if (c.src) { c.pause(); c.currentTime = 0; }   // replays next time it comes into view
     }), { threshold: 0.5 });
-    clips.forEach(c => cio.observe(c));
+    clips.forEach(c => {
+      cio.observe(c);
+      // The still sits behind the video, and the video stays hidden until its first frame is
+      // ready, so a card is never blank while a clip loads.
+      const m = c.parentElement;
+      if (c.poster) m.style.backgroundImage = `url("${c.poster}")`;
+      c.classList.add('wait');
+      c.addEventListener('loadeddata', () => c.classList.remove('wait'), { once: true });
+    });
     // The list is a swipeable carousel: dots follow it, the arrows step one feature.
     const list = root.querySelector('.fm-list'), dots = [...root.querySelectorAll('.fm-dots i')];
     // Cards snap to the centre (the first and last to the edges), so both neighbours peek in.

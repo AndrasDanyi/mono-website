@@ -198,3 +198,7 @@
   86%{transform:scale(.95,1);opacity:.85}
   100%{transform:scale(.7,.6);opacity:.45}}
 @media(prefers-reduced-motion:reduce){.oh.phone .ph-glow{animation:none}}
+/* phones: more room under the notch; the iPhone button reads on the light end of the gradient */
+.oh.phone .oh-stage{padding-top:96px}
+.oh.phone .btn.ios{background:#151517;border-color:#151517;color:#fff}
+.oh.phone .note{color:#5f5f66}

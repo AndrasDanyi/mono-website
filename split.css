@@ -255,3 +255,6 @@ footer .co a{color:var(--muted)}footer .co a:hover{color:var(--ink)}
   .fm-list>li:first-child{scroll-snap-align:start}
   .fm-list>li:last-child{scroll-snap-align:end}
 }
+.fm .fm-media{background-size:cover;background-position:center}
+.film.side .fm .fm-media video{background:transparent;transition:opacity .2s}
+.film.side .fm .fm-media video.wait{opacity:0}
