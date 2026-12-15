@@ -362,7 +362,12 @@
 
   /* ---------- menu bar clock ---------- */
   const clk = $('.clk');
-  const tickClock = () => { clk.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); };
+  // Like the real menu bar: today's date and the time, in the visitor's own format.
+  const tickClock = () => {
+    const d = new Date();
+    const day = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }).replace(/,/g, '');
+    clk.textContent = day + '\u2002' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  };
   tickClock(); setInterval(tickClock, 15000);
 
   st.remain = 0;

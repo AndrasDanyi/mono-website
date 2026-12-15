@@ -1,0 +1,68 @@
+// Hero laptop: the menu bar clock shows the visitor's real date and time, and the prompter
+// text scrolls up a line at a time, like Mono following someone reading.
+(() => {
+  const clk = document.querySelector('.hm-clock');
+  if (clk) {
+    const tick = () => {
+      const d = new Date();
+      const day = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' }).replace(/,/g, '');
+      clk.textContent = day + '  ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    };
+    tick(); setInterval(tick, 15000);
+  }
+  const text = document.querySelector('.hm-text'), view = document.querySelector('.hm-view');
+  if (!text || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Step up a line at a time until the last line is in the reading spot, hold a beat, then
+  // fade the text out, put it back at the start and fade it in again.
+  let line = 0;
+  text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
+  const next = () => {
+    const lh = parseFloat(getComputedStyle(text).lineHeight);
+    const last = Math.max(0, Math.round(text.scrollHeight / lh) - 2);
+    if (line < last) {
+      line++;
+      text.style.transform = `translateY(${-line * lh}px)`;
+      setTimeout(next, line === last ? 3000 : 1800);
+      return;
+    }
+    text.style.opacity = '0';
+    setTimeout(() => {
+      line = 0;
+      text.style.transition = 'none';
+      text.style.transform = 'translateY(0)';
+      text.offsetHeight;
+      text.style.transition = 'transform .9s cubic-bezier(.45,0,.2,1), opacity .6s ease';
+      text.style.opacity = '1';
+      setTimeout(next, 2400);
+    }, 650);
+  };
+  setTimeout(next, 1800);
+})();
+
+// The script window can be dragged around the screen (it may hang off the bottom).
+(() => {
+  const win = document.querySelector('.hm-win'), screen = document.querySelector('.hm-screen');
+  if (!win || !screen) return;
+  let s = null;
+  win.addEventListener('pointerdown', e => {
+    const W = screen.clientWidth;
+    s = { x: e.clientX, y: e.clientY, l: win.offsetLeft / W * 100, t: win.offsetTop / W * 100, W, id: e.pointerId };
+    win.setPointerCapture(e.pointerId); win.classList.add('drag'); e.preventDefault();
+  });
+  win.addEventListener('pointermove', e => {
+    if (!s) return;
+    const scale = screen.getBoundingClientRect().width / s.W;     // the hero may be scaled
+    const l = s.l + (e.clientX - s.x) / scale / s.W * 100, t = s.t + (e.clientY - s.y) / scale / s.W * 100;
+    const w = win.offsetWidth / s.W * 100;                        // window width, in screen %
+    win.style.left = Math.min(Math.max(l, 0), 100 - w) + 'cqw';   // keep it on the screen sideways
+    win.style.top = Math.min(Math.max(t, 1.6), 40) + 'cqw';
+  });
+  const end = () => { if (s) { s = null; win.classList.remove('drag'); } };
+  win.addEventListener('pointerup', end); win.addEventListener('pointercancel', end);
+  // Double-click (or double-tap) glides it back to where it started.
+  win.addEventListener('dblclick', () => {
+    win.classList.add('home');
+    win.style.left = ''; win.style.top = '';
+    setTimeout(() => win.classList.remove('home'), 600);
+  });
+})();

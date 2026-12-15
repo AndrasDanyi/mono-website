@@ -19,7 +19,8 @@
     const k = Math.min(1, (sw - 60) / 1180);
     root.style.setProperty('--oh-k', String(k));
     root.style.setProperty('--oh-up', ((1 - k) * 176) + 'px');
-    const L = fits(q('.cardL'), 34), R = fits(q('.cardR'), 34);
+    // Both cards or neither: one card alone looks lopsided.
+    const L = fits(q('.cardL'), 34) && fits(q('.cardR'), 34), R = L;
     q('.cardL').classList.toggle('gone', !L); root.classList.toggle('no-l', !L);
     q('.cardR').classList.toggle('gone', !R); root.classList.toggle('no-r', !R);
     q('.badge').classList.toggle('gone', !fits(q('.badge'), 10));

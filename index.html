@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="orbit.css?v=20">
-<link rel="stylesheet" href="header.css?v=1">
+<link rel="stylesheet" href="header.css?v=2">
+<link rel="stylesheet" href="grey.css?v=42">
 <link rel="stylesheet" href="demo.css">
 <link rel="stylesheet" href="features.css?v=12">
 <style>
@@ -204,12 +205,14 @@ footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.vh-stage{animation:none}.vh-col{transition:none}}
 .logo .mark{width:22px;height:22px;flex:none}.logo .mk-g{fill:#3a3a42}.logo .wm{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;letter-spacing:.07em;text-transform:lowercase}
 </style>
+<link rel="stylesheet" href="split.css?v=32">
 </head>
 <body>
 
 <header class="top" id="top">
   <a class="logo" href="#home" aria-label="Mono"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="14.5" width="80" height="15" rx="7.5" class="mk-g"/><rect x="0" y="42.5" width="100" height="15" rx="7.5" fill="#7C5CFF"/><rect x="17" y="70.5" width="66" height="15" rx="7.5" class="mk-g"/></svg><span class="wm">mono</span></a>
-  <nav class="menu"><a href="#home">Home</a><a href="#features">Features</a><a href="#try">How it works</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <nav class="menu"><a href="#home">Home</a><a href="#use">Use cases</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <button class="nav-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   <div class="get">
     <button class="get-btn" type="button" aria-haspopup="true" aria-expanded="false">Get Mono <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5l3 3 3-3"/></svg></button>
     <div class="get-menu" role="menu">
@@ -220,55 +223,47 @@ footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
 </header>
 
 <section class="oh" id="home">
+  <div class="hero-mac">
+    <img class="hm-frame" src="img/macbook-frame.png" alt="">
+    <div class="hm-screen">
+      <span class="hm-clock"></span>
+      <div class="hm-win hm-call" title="Drag me">
+        <div class="hc-bar"><span class="hw-tl"><i></i><i></i><i></i></span><span class="hc-t">Weekly sync</span></div>
+        <div class="hc-grid" aria-label="A video call with four people"><div class="hc-tile on"><video src="video/call/daniel.mp4?v=3" poster="video/call/daniel.jpg" muted autoplay loop playsinline disablepictureinpicture></video><span>Daniel</span></div><div class="hc-tile"><video src="video/call/lisa.mp4?v=3" poster="video/call/lisa.jpg" muted autoplay loop playsinline disablepictureinpicture></video><span>Lisa</span></div><div class="hc-tile"><video src="video/call/alex.mp4?v=3" poster="video/call/alex.jpg" muted autoplay loop playsinline disablepictureinpicture></video><span>Alex</span></div><div class="hc-tile"><video src="video/call/marcus.mp4?v=3" poster="video/call/marcus.jpg" muted autoplay loop playsinline disablepictureinpicture></video><span>Marcus</span></div></div>
+      </div>
+      <div class="hm-pp">
+        <span class="hm-x"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></span>
+        <div class="hm-view"><div class="hm-text">Hi! This is Mono. Your script sits right here, under the camera, and scrolls as you speak. Look at the lens and nobody can tell you're reading. Pause, and it waits for you.</div></div>
+        <span class="hm-gear"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+        <span class="hm-rs"><svg viewBox="0 0 24 24"><path d="M8 8l9 9M17 10v7h-7"/></svg></span>
+      </div>
+    </div>
+  </div>
   <div class="oh-stage">
 
-    <h1 class="abs h1"><span class="l1">Your script,</span><span class="l2">only visible to you.</span></h1>
+    <h1 class="abs h1"><span class="l1">More than a</span><span class="l2">teleprompter.</span></h1>
     <p class="abs sub">For presentations, meetings and recordings. <br>Under your Mac's camera and scrolls as you speak, so you never lose eye contact.</p>
     <a class="abs btn go" href="https://apps.apple.com/app/id6835562470"><svg class="ap" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg>Download for Mac</a>
     <a class="abs btn ios" href="https://apps.apple.com/app/id6835562470"><svg class="ap" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg>Download for iPhone</a>
-    <p class="abs note">Free for 7 days &middot; No payment to start &middot; <a href="#try">Try it live</a></p>
+    <p class="abs note">Free for 7 days &middot; No payment to start</p>
 
-    <div class="abs mk" aria-hidden="true">
-      <div class="mk-screen">
-        <div class="mk-bar"><span class="mk-apple"></span><b>Meeting</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><em>100%&nbsp;&nbsp;&nbsp;<span class="mk-clock">7:09 PM</span></em></div>
-        <div class="mk-call">
-          <div class="mk-tb"><i></i><i></i><i></i></div>
-          <div class="mk-grid">
-            <div class="mk-tile"><span class="mk-av">P</span><span class="mk-name">Priya</span></div>
-            <div class="mk-tile"><span class="mk-av">T</span><span class="mk-name">Tom</span></div>
-            <div class="mk-tile"><span class="mk-av">J</span><span class="mk-name">Jonas</span></div>
-            <div class="mk-tile"><span class="mk-av mk-you">You</span><span class="mk-name">You</span></div>
-          </div>
-        </div>
-        <div class="mk-notch">
-          <span class="mk-cam"></span>
-          <div class="mk-view"><div class="mk-col"><div class="mk-line">Hi! This is Mono. Your</div><div class="mk-line">script sits right here,</div><div class="mk-line">under the camera, and</div><div class="mk-line">scrolls as you speak.</div><div class="mk-line">Look at the lens and</div><div class="mk-line">nobody can tell you're</div><div class="mk-line">reading. Pause, and it</div><div class="mk-line">waits right there.</div><div class="mk-line">Hi! This is Mono. Your</div><div class="mk-line">script sits right here,</div><div class="mk-line">under the camera, and</div><div class="mk-line">scrolls as you speak.</div><div class="mk-line">Look at the lens and</div><div class="mk-line">nobody can tell you're</div><div class="mk-line">reading. Pause, and it</div><div class="mk-line">waits right there.</div></div></div>
-          <div class="mk-ctrl">
-            <div class="mk-g"><small>Script</small><div><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h10M8 13.5V5.5M4.5 9 8 5.5 11.5 9"/></svg></i>Top</span><span class="mk-b on"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="4" height="7.5" rx="2"/><path d="M3.8 8a4.2 4.2 0 0 0 8.4 0M8 12.2v1.8"/></svg></i>Voice</span><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h5.2L12 4.6v9.6H4z"/><path d="M6 8h4M6 10.5h4"/></svg></i>Scripts</span></div></div>
-            <div class="mk-g"><small>Design</small><div><span class="mk-b"><i><b>A<span>A</span></b></i>Text</span></div></div>
-            <div class="mk-g"><small>Window</small><div><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="8.5" rx="1.2"/><path d="M2.5 2.5l11 11"/></svg></i>Hide</span><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="1.8" width="6" height="12.4" rx="1.4"/><path d="M7.4 12h1.2"/></svg></i>Remote</span><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></i>More</span><span class="mk-b"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></i>Close</span></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="abs mk-fade" aria-hidden="true"></div>
     <svg class="abs lines" viewBox="0 0 1440 1041" aria-hidden="true">
-      <path class="base halo l" style="--len:340" d="M219 485C219 600 380 660 486 660"/><path class="base halo r" style="--len:340" d="M1216 505C1216 610 1060 660 955 660"/><path class="base l" style="--len:340" d="M219 485C219 600 380 660 486 660"/>
-      <path class="base r" style="--len:340" d="M1216 505C1216 610 1060 660 955 660"/>
-      <path class="pulse l" d="M219 485C219 600 380 660 486 660"/>
+      <path class="base halo l" style="--len:460" d="M219 430C219 600 380 660 486 660"/><path class="base halo r" style="--len:400" d="M1216 505C1216 610 1060 660 955 660"/><path class="base l" style="--len:460" d="M219 430C219 600 380 660 486 660"/>
+      <path class="base r" style="--len:400" d="M1216 505C1216 610 1060 660 955 660"/>
+      <path class="pulse l" d="M219 430C219 600 380 660 486 660"/>
       <path class="pulse r" d="M1216 505C1216 610 1060 660 955 660"/>
       <circle class="end l" cx="486" cy="660" r="4.5"/><circle class="end r" cx="955" cy="660" r="4.5"/>
     </svg>
 
     <div class="card cardL"><div class="float">
       <span class="wave"><b></b><b></b><b></b><b></b><b></b></span>
-      <h4>Talk naturally.<br>It keeps up.</h4>
+      <h4>Follows<br>your voice.</h4>
       <p>Pause and it waits.<br>Skip ahead, it follows.</p>
     </div></div>
     <div class="card cardR"><div class="float">
       <span class="notchico"></span>
-      <h4>Lives in<br>the notch.</h4>
-      <p>Nobody on the call<br>can see it.</p>
+      <h4>Invisible<br>to others.</h4>
+      <p>During calls,<br>screen sharing,<br>recordings.</p>
     </div></div>
 
     <div class="abs badge" aria-hidden="true">
@@ -281,268 +276,90 @@ footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
 </section>
 
 
-<section id="try" class="try">
+<section id="use">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">Try it</span>
-      <h2>Go ahead, it's live</h2>
-      <p class="lead">This is the real controls tray. Press Voice, scroll the text, switch scripts, close it into the notch.</p>
+      <h2 class="uc-h">When you can’t afford <i>to forget your lines.</i></h2>
     </div>
-    <div class="mac-wrap reveal" id="mac-demo">
-      <div class="mac">
-        <div class="lid"><div class="display">
-          <div class="menubar"><div class="l"><svg viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.2 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.52zM14.17 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.92 2.69.98.08 1.97-.5 2.58-1.23z"/></svg><span>Meeting</span><span>File</span><span>Edit</span><span>View</span><span>Window</span></div><div class="r"><span>100%</span><span class="clk"></span></div></div>
-          <div class="call">
-            <div class="call-bar"><i style="background:#5a5a60"></i><i style="background:#5a5a60"></i><i style="background:#5a5a60"></i><span class="t">Weekly sync</span></div>
-            <div class="tiles">
-              <div class="tile2"><span class="av" style="background:#52525b">P</span><span class="nm">Priya</span></div>
-              <div class="tile2"><span class="av" style="background:#3f3f46">T</span><span class="nm">Tom</span></div>
-              <div class="tile2"><span class="av" style="background:#71717a">D</span><span class="nm">Dana</span></div>
-              <div class="tile2 you"><button class="cam-btn">Turn on your camera</button><span class="nm">You</span></div>
-            </div>
-            <div class="call-tools"><span></span><span></span><span></span><span class="end"></span></div>
-          </div>
-          <div class="notch"><i class="wake"></i></div>
-          <div class="pp">
-            <div class="pp-text">
-              <div class="pp-head"></div>
-              <div class="pp-view"><div class="pp-col"></div></div>
-              <div class="pp-level"></div>
-              <button class="pp-x" data-act="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-            </div>
-            <div class="pp-tray">
-            <div class="grp"><span class="grp-l">SCRIPT</span><div class="grp-b">
-              <button class="tb" data-act="top"><span class="c"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></svg></span>Top</button>
-              <button class="tb" data-act="voice"><span class="c"><svg viewBox="0 0 24 24"><path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 9a2 2 0 0 1 4 0"/></svg></span>Voice</button>
-              <button class="tb" data-act="scripts"><span class="c"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg></span>Scripts</button>
-            </div></div>
-            <div class="grp"><span class="grp-l">DESIGN</span><div class="grp-b">
-              <button class="tb" data-act="text"><span class="c"><span class="aa">A<small>A</small></span></span>Text</button>
-            </div></div>
-            <div class="grp"><span class="grp-l">WINDOW</span><div class="grp-b">
-              <button class="tb" data-act="hide"><span class="c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M4 4l16 16"/></svg></span>Hide</button>
-              <button class="tb" data-act="remote"><span class="c"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><i class="dot"></i></span>Remote</button>
-              <button class="tb" data-act="more"><span class="c"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="18" cy="12" r=".6"/></svg></span>More</button>
-              <button class="tb" data-act="close"><span class="c"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Close</button>
-            </div></div>
-          </div>
-            <button class="pp-corner pp-gear" data-act="tray" aria-label="Show or hide the controls"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
-            <button class="pp-corner pp-resize" aria-label="Resize"><svg viewBox="0 0 24 24"><path d="M8 8l9 9M17 10v7h-7"/></svg></button>
-            <div class="pp-grip"></div>
-          </div>
-          <div class="pp-pop"></div>
-        </div></div>
-        <div class="base"></div>
-      </div>
-      <p class="mac-hint"><b>It's live.</b> Press Voice, scroll the text, try Scripts, or hit Close and tap the notch.</p>
+    <div class="ucs">
+      <article class="uc reveal">
+        <div class="uc-media"><img class="uc-img" src="img/uc-calls.jpg" alt="" loading="lazy"><div class="uc-pills"><span>Hidden on screen share</span><span>Follows your voice</span><span>Jump between parts</span></div></div>
+        <div class="uc-body">
+          <h3>Calls, meetings and presentations</h3>
+          <p class="uc-q">“I need my notes, but I can’t look like I’m reading.”</p>
+          <p class="uc-d">Keep your script or talking points under the camera on Zoom, Meet or Teams, or while you present your slides.</p>
+        </div>
+      </article>
+      <article class="uc reveal">
+        <div class="uc-media"><img class="uc-img" src="img/uc-record.jpg" alt="" loading="lazy"><div class="uc-pills"><span>Eyes on camera</span><span>Scrolls with you</span><span>Built-in recorder</span></div></div>
+        <div class="uc-body">
+          <h3>Recording videos</h3>
+          <p class="uc-q">“Take twelve, and I still forgot the second point.”</p>
+          <p class="uc-d">YouTube videos, course lessons, product walkthroughs and social clips. Read straight into the lens and stop re-recording.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="film" id="features" aria-label="What Mono does">
+<section class="film side" data-no-intro data-flat id="features" aria-label="What Mono does">
   <div class="film-run">
     <div class="film-frame">
-      <img class="film-poster" src="video/features-first.jpg?v=46" alt="" aria-hidden="true">
-      <video muted playsinline preload="auto" disablepictureinpicture data-lg="video/features.mp4?v=46" data-sm="video/features-720.mp4?v=46" data-lg-rev="video/features-rev.mp4?v=46" data-sm-rev="video/features-rev-720.mp4?v=46" aria-label="Mono on a MacBook: the prompter under the notch, the script editor, the recorder, a video call where only you see the script, voice follow, talking points and the controls"></video>
+      <img class="film-poster" src="video/features-43-first.jpg?v=2" alt="" aria-hidden="true">
+      <video muted playsinline preload="auto" disablepictureinpicture data-lg="video/features-43.mp4?v=2" data-sm="video/features-43-720.mp4?v=2" data-lg-rev="video/features-43-rev.mp4?v=2" data-sm-rev="video/features-43-rev-720.mp4?v=2" aria-label="Mono on a MacBook: the prompter under the notch, the script editor, the recorder, a video call where only you see the script, voice follow, talking points and the controls"></video>
       <div class="film-shade" aria-hidden="true"></div>
-      <div class="film-intro"><small>What it does</small><h2>More than a <i>teleprompter.</i></h2></div>
-      <div class="film-cap" data-hold="1.6,3.2"><small>01 / Under the notch</small><h3>Your script, <i>right under the camera.</i></h3><p>The prompter hangs from the notch, inches from the lens, so your eyes stay where people can see them.</p></div>
-      <div class="film-cap" data-hold="4.4,7.6"><small>02 / Script editor</small><h3>Paste it, write it, <i>start.</i></h3><p>Drop in a script or type one. Split it into parts and jump between them as you go.</p></div>
-      <div class="film-cap" data-hold="8.6,11.0"><small>03 / Recorder</small><h3>Record yourself <i>reading.</i></h3><p>Camera, mic and screen, with your script right where you're looking.</p></div>
-      <div class="film-cap" data-hold="12.4,14.4"><small>04 / Private</small><h3>Nobody on the call <i>can see it.</i></h3><p>Mono stays out of screen shares, recordings and screenshots. Only you see your script.</p></div>
-      <div class="film-cap" data-hold="15.0,16.6"><small>05 / Voice follow</small><h3>It scrolls <i>as you speak.</i></h3><p>Mono listens and keeps your place. Pause, take a breath, ad lib. It waits for you.</p></div>
-      <div class="film-cap" data-hold="18.6,22.5"><small>06 / Talking points</small><h3>Or just <i>talking points.</i></h3><p>A few keywords per section. They tick off as you say them, and Mono moves on with you.</p></div>
-      <div class="film-cap" data-hold="23.2,27.0"><small>07 / Make it yours</small><h3>Make it <i>yours.</i></h3><p>Text size, speed, width and colour, all right from the notch.</p></div>
-      <div class="film-cap" data-hold="27.6,30.2"><small>08 / Anywhere</small><h3>Put it <i>anywhere.</i></h3><p>Keep it in the notch, or drag it off as a floating window. Works on any Mac and on external displays.</p></div>
-      <ol class="film-nav" aria-hidden="true"><li>Notch</li><li>Editor</li><li>Recorder</li><li>Private</li><li>Voice follow</li><li>Talking points</li><li>Style</li><li>Anywhere</li></ol>
+      <div class="film-intro"><small>What it does</small><h2>Features that make <i>your life easier.</i></h2></div>
+      <div class="film-cap" data-hold="1.6,3.2"><small>01 / Voice follow</small><h3>Your script, <i>right under the camera.</i></h3><p>It hangs from the notch, inches from the lens, and scrolls as you speak. Pause and it waits.</p><ul class="cap-pts"><li>Listens on your Mac, nothing leaves it</li><li>Skip ahead or ad lib, it finds your place</li><li>Or set a steady speed instead</li></ul></div>
+      <div class="film-cap" data-hold="4.4,7.6"><small>02 / Script editor</small><h3>Paste it, write it, <i>start.</i></h3><p>Drop in a script or type one. Split it into parts and jump between them as you go.</p><ul class="cap-pts"><li>Paste from Docs, Notion or anywhere</li><li>Split long scripts into parts</li><li>Jump to any part while you talk</li></ul></div>
+      <div class="film-cap" data-hold="8.6,11.0"><small>03 / Recorder</small><h3>Record yourself <i>reading.</i></h3><p>Camera, mic and screen, with your script right where you're looking.</p><ul class="cap-pts"><li>Your camera and mic, in one click</li><li>Your script stays where your eyes are</li><li>Retakes without losing your place</li></ul></div>
+      <div class="film-cap" data-hold="12.4,17.05"><small>04 / Invisible</small><h3>Nobody on the call <i>can see it.</i></h3><p>Mono stays out of screen shares, recordings and screenshots. Only you see your script.</p><ul class="cap-pts"><li>Hidden on Zoom, Meet and Teams shares</li><li>Left out of screen recordings</li><li>Missing from screenshots too</li></ul></div>
+      <div class="film-cap" data-hold="18.6,22.5"><small>05 / Talking points</small><h3>Or just <i>talking points.</i></h3><p>A few keywords per section. They tick off as you say them, and Mono moves on with you.</p><ul class="cap-pts"><li>A few words per section, not a script</li><li>Each point ticks off as you say it</li><li>A timer per section keeps you on pace</li></ul></div>
+      <div class="film-cap" data-hold="23.2,27.0"><small>06 / Make it yours</small><h3>Make it <i>yours.</i></h3><p>Text size, speed, width and colour, all right from the notch.</p><ul class="cap-pts"><li>Text size and line width</li><li>Scroll speed</li><li>Colours that suit your screen</li></ul></div>
+      <div class="film-cap" data-hold="27.6,30.2"><small>07 / Anywhere</small><h3>Put it <i>anywhere.</i></h3><p>Keep it in the notch, or drag it off as a floating window. Works on any Mac and on external displays.</p><ul class="cap-pts"><li>Lives in the notch on MacBooks</li><li>Floats anywhere on any Mac</li><li>Under the camera on external displays</li></ul></div>
+      <div class="side-col"><h2>Features that make <i>your life easier.</i></h2><ol class="film-nav acc" aria-label="Features"><li><b>Voice Follow</b><span class="d"><span>It hangs from the notch, inches from the lens, and scrolls as you speak. Pause and it waits.</span></span></li><li><b>Script Editor</b><span class="d"><span>Drop in a script or type one. Split it into parts and jump between them as you go.</span></span></li><li><b>Built-in Recorder</b><span class="d"><span>Camera, mic and screen, with your script right where you're looking.</span></span></li><li><b>Invisible to others</b><span class="d"><span>Mono stays out of screen shares, recordings and screenshots. Only you see your script.</span></span></li><li><b>Talking points</b><span class="d"><span>A few keywords per section. They tick off as you say them, and Mono moves on with you.</span></span></li><li><b>Custom Style</b><span class="d"><span>Text size, speed, width and colour, all right from the notch.</span></span></li><li><b>Put it Anywhere</b><span class="d"><span>Keep it in the notch, or drag it off as a floating window. Works on any Mac and on external displays.</span></span></li></ol><div class="side-arrows"><button type="button" class="side-prev" aria-label="Previous feature" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="side-count"><b>1</b> / 7</span><button type="button" class="side-next" aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="side-auto" aria-pressed="true" aria-label="Pause autoplay"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3.2" height="12" rx="1"/><rect x="13.8" y="6" width="3.2" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8a.8.8 0 0 0-1.2.7z"/></svg></button><span class="side-hint">or swipe sideways</span></div></div>
+    </div>
+  </div>
+
+  <div class="fm" aria-label="Features"><h2>Features that make <i>your life easier.</i></h2><ol class="fm-list"><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f1.jpg?v=3" data-src="video/feat/f1.mp4?v=3" aria-hidden="true"></video></div><h3>Voice Follow</h3><p>It hangs from the notch, inches from the lens, and scrolls as you speak. Pause and it waits.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f2.jpg?v=2" data-src="video/feat/f2.mp4?v=2" aria-hidden="true"></video></div><h3>Script Editor</h3><p>Drop in a script or type one. Split it into parts and jump between them as you go.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f3.jpg?v=2" data-src="video/feat/f3.mp4?v=2" aria-hidden="true"></video></div><h3>Built-in Recorder</h3><p>Camera, mic and screen, with your script right where you're looking.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f4.jpg?v=4" data-src="video/feat/f4.mp4?v=4" aria-hidden="true"></video></div><h3>Invisible to others</h3><p>Mono stays out of screen shares, recordings and screenshots. Only you see your script.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f5.jpg?v=2" data-src="video/feat/f5.mp4?v=2" aria-hidden="true"></video></div><h3>Talking points</h3><p>A few keywords per section. They tick off as you say them, and Mono moves on with you.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f6.jpg?v=2" data-src="video/feat/f6.mp4?v=2" aria-hidden="true"></video></div><h3>Custom Style</h3><p>Text size, speed, width and colour, all right from the notch.</p></li><li><div class="fm-media"><video muted playsinline preload="none" poster="video/feat/f7.jpg?v=2" data-src="video/feat/f7.mp4?v=2" aria-hidden="true"></video></div><h3>Put it Anywhere</h3><p>Keep it in the notch, or drag it off as a floating window. Works on any Mac and on external displays.</p></li></ol><div class="fm-nav"><button type="button" class="fm-prev" aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="fm-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button type="button" class="fm-next" aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+</section>
+<section id="pricing" class="pr">
+  <div class="pr-grid" aria-hidden="true"></div>
+  <div class="pr-head">
+    <h2>Simple <i>pricing.</i></h2>
+    <p>Every feature is open for 7 days, no payment needed. One price covers Mac and iPhone.</p>
+  </div>
+  <div class="pr-cards">
+      <div class="pc">
+        <h3>Monthly</h3>
+        <div class="pc-price"><span>$6.99</span><small>per month</small></div>
+        <div class="pc-body"><h4>Pay as you go</h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Mono for Mac and iPhone</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Everything included</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Cancel anytime</li></ul></div>
+        <a class="pc-cta" href="https://apps.apple.com/app/id6835562470">Start free trial<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <div class="pc pick">
+        <h3>Lifetime<span class="pc-badge">Best value</span></h3>
+        <div class="pc-price"><span>$49.99</span><small>once</small></div>
+        <div class="pc-body"><h4>Yours to keep</h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Mono for Mac and iPhone</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Free updates</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>No subscription</li></ul></div>
+        <a class="pc-cta" href="https://apps.apple.com/app/id6835562470">Start free trial<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+  </div>
+  <div class="rv" tabindex="-1" aria-roledescription="carousel" aria-label="Reviews">
+    <div class="rv-stack"><div class="rv-ghosts" aria-hidden="true"><div class="rv-ghost" aria-hidden="true"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“Honestly, makes recording so much less frustrating. I used to constantly lose my place or have to stop and start again. The voice tracking works surprisingly well, even when I pause mid-sentence.”</blockquote><figcaption><b>Anna K.</b><span>Data Scientist</span></figcaption></div><div class="rv-ghost" aria-hidden="true"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“Been looking for something like this for a while. I like that it's simple and doesn't have a million unnecessary features. Just paste your script and start recording. Works exactly how I'd hoped.”</blockquote><figcaption><b>Mark B.</b><span>Video Editor</span></figcaption></div><div class="rv-ghost" aria-hidden="true"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“I actually started using Mono for meetings too. It's really handy to have a few notes and keywords in front of you without constantly looking down at a document.”</blockquote><figcaption><b>David K.</b><span>Consultant</span></figcaption></div></div><figure class="rv-card"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“Honestly, makes recording so much less frustrating. I used to constantly lose my place or have to stop and start again. The voice tracking works surprisingly well, even when I pause mid-sentence.”</blockquote><figcaption><b>Anna K.</b><span>Data Scientist</span></figcaption></figure><figure class="rv-card"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“Been looking for something like this for a while. I like that it's simple and doesn't have a million unnecessary features. Just paste your script and start recording. Works exactly how I'd hoped.”</blockquote><figcaption><b>Mark B.</b><span>Video Editor</span></figcaption></figure><figure class="rv-card"><div class="rv-stars" aria-label="Rated 5 out of 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.2 6.1 20.5l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div><blockquote>“I actually started using Mono for meetings too. It's really handy to have a few notes and keywords in front of you without constantly looking down at a document.”</blockquote><figcaption><b>David K.</b><span>Consultant</span></figcaption></figure></div>
+    <div class="rv-nav">
+      <button type="button" class="rv-prev" aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <p class="rv-count" aria-live="polite"><b>1</b> / 3</p>
+      <button type="button" class="rv-next" aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
   </div>
 </section>
 
-<section id="more">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">And also</span>
-      <h2>The little things</h2>
-    </div>
-    <div class="bento">
-      <div class="tile t-half reveal">
-        <span class="tag">iPhone remote</span>
-        <h3>Control it from your phone</h3>
-        <p>Scan a code and your iPhone becomes a remote. Play, pause, jump between parts, no app to install.</p>
-        <img class="phone" src="img/phone-remote.png" alt="Mono's iPhone remote">
-      </div>
-      <div class="tile t-half reveal">
-        <span class="tag">Shortcuts</span>
-        <h3>Never touch the mouse</h3>
-        <p>Global shortcuts work from any app: next part, back to start, pause.</p>
-        <div class="keys" aria-hidden="true"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>→</kbd><kbd>←</kbd></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">In practice</span>
-      <h2>Built for the way you actually talk</h2>
-      <p class="lead">Four moments everyone who presents on camera knows.</p>
-    </div>
-    <div class="moments">
-      <div class="moment reveal">
-        <span class="n">01 · Before you start</span>
-        <blockquote>"The call starts in ten minutes and my notes are a mess."</blockquote>
-        <h3>Paste it and go</h3>
-        <p>Paste a script, drop in a text file, or jot a few talking points. Split it into parts in seconds and hit start.</p>
-      </div>
-      <div class="moment reveal">
-        <span class="n">02 · While you talk</span>
-        <blockquote>"I looked down for the next number and lost the room."</blockquote>
-        <h3>Keep your eyes up</h3>
-        <p>The line you're on sits by the lens and moves with your voice. The lines around it fade so your eye always knows where to land.</p>
-      </div>
-      <div class="moment reveal">
-        <span class="n">03 · When plans change</span>
-        <blockquote>"Someone asked about pricing and I was still on the intro."</blockquote>
-        <h3>Go off script, come back</h3>
-        <p>Jump straight to any part from the prompter or your phone. When you're done, pick up right where you left off.</p>
-      </div>
-      <div class="moment reveal">
-        <span class="n">04 · When you share your screen</span>
-        <blockquote>"Wait, could everyone see my notes the whole time?"</blockquote>
-        <h3>Only you see it</h3>
-        <p>Mono hides itself from screen sharing, so you can present your slides with your notes still right there.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap split">
-    <div class="reveal">
-      <span class="eyebrow">The editor</span>
-      <h2>Write it, shape it, start it</h2>
-      <p class="lead">A calm editor for scripts and talking points, with word counts and read times so you know how long you'll talk before you start.</p>
-      <ul>
-        <li>Full scripts or keyword talking points</li>
-        <li>Split into parts, reorder, merge</li>
-        <li>Per-section timers for tight agendas</li>
-        <li>Everything saved on your Mac</li>
-      </ul>
-    </div>
-    <div class="frame reveal"><img src="img/talking-points-editor.jpg" alt="Mono's editor showing talking points with keywords and timers" loading="lazy"></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">Details</span>
-      <h2>Everything you need to never lose your place</h2>
-    </div>
-    <div class="fgrid reveal">
-      <div class="f"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3>Voice activated</h3><p>Scrolls at your pace, stops when you stop.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><path d="M3 3l18 18"/></svg><h3>Hidden from shares</h3><p>Invisible in screen shares and recordings.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><h3>At your camera</h3><p>Sits under the notch, by the lens.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg><h3>Floating window</h3><p>Drag and resize it anywhere.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></svg><h3>Talking points</h3><p>Keywords that move on as you cover them.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><h3>Section timers</h3><p>Know when to wrap up each part.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>iPhone remote</h3><p>Control it from your phone's browser.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><h3>Jump to any part</h3><p>Skip ahead or go back in one tap.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg><h3>Text your way</h3><p>Size, color, background, focus dimming.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h3>Many languages</h3><p>Voice follow in the language you speak.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><h3>Private</h3><p>Scripts and voice stay on your Mac.</p></div>
-      <div class="f"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><h3>Import text</h3><p>Drop in a text file to make a script.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">Who it's for</span>
-      <h2>For anyone who talks for work</h2>
-    </div>
-    <div class="aud">
-      <div class="a reveal"><h3>Sales &amp; customer calls</h3><p>Hit every point of the demo without reading off a second screen.</p></div>
-      <div class="a reveal"><h3>Founders</h3><p>Pitches, investor updates and launch videos that sound like you.</p></div>
-      <div class="a reveal"><h3>Creators</h3><p>Record YouTube and course videos in fewer takes.</p></div>
-      <div class="a reveal"><h3>Teachers &amp; coaches</h3><p>Run a live class with your lesson plan right at the lens.</p></div>
-      <div class="a reveal"><h3>Remote teams</h3><p>Stand-ups, all-hands and reviews with your notes in reach.</p></div>
-      <div class="a reveal"><h3>Job seekers</h3><p>Keep your stories and questions close in video interviews.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="pricing">
-  <div class="wrap">
-    <div class="head center reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2>Try it for a week. Then decide.</h2>
-      <p class="lead">Every feature is open for 7 days, no payment needed. After that, pay once for the Mac, or get Mac and iPhone together.</p>
-    </div>
-    <div class="plans">
-      <div class="plan hl reveal">
-        <span class="name">Mono for Mac</span>
-        <div class="price">$39.99 <small>once</small></div>
-        <p class="sub">Yours forever. No subscription.</p>
-        <ul>
-          <li>Everything on the Mac</li>
-          <li>Free updates</li>
-          <li>7-day free trial first</li>
-        </ul>
-        <a class="btn" href="https://apps.apple.com/app/id6835562470">Start free trial</a>
-      </div>
-      <div class="plan reveal">
-        <span class="name">Mono Pro · Mac + iPhone</span>
-        <div class="price">$29.99 <small>/ year</small></div>
-        <p class="sub">Or $6.99 a month, or $59.99 once.</p>
-        <ul>
-          <li>Mono for Mac, included</li>
-          <li>Mono for iPhone with camera recording</li>
-          <li>One purchase, both devices</li>
-        </ul>
-        <a class="btn ghost" href="https://apps.apple.com/app/id6835562470">Get Mono Pro</a>
-      </div>
-    </div>
-
-    <div class="compare reveal">
-      <div class="row"><div></div><div>Typical apps</div><div>Mono</div></div>
-      <div class="row"><div>Price</div><div>$10 to $20 a month</div><div>$39.99 once</div></div>
-      <div class="row"><div>Try before you pay</div><div>Limited, or not at all</div><div>7 days, everything</div></div>
-      <div class="row"><div>Your scripts</div><div>In the cloud</div><div>On your Mac</div></div>
-      <div class="row"><div>Support</div><div>Ticket queue</div><div>Straight from the maker</div></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="band reveal">
-      <div>
-        <span class="eyebrow">Also on iPhone</span>
-        <h2 style="font-size:clamp(1.6rem,3.5vw,2.2rem)">Film yourself with the script on screen</h2>
-        <p class="lead">Mono for iPhone puts your script over the front camera and records as you read. Same voice follow, made for vertical video.</p>
-        <a class="btn ghost" href="https://apps.apple.com/app/id6835562470">Get Mono for iPhone</a>
-      </div>
-      <div class="teams">
-        <span class="eyebrow">For teams</span>
-        <h3>Mono for your whole team</h3>
-        <p>Rolling it out to sales, support or product? Write to <a href="mailto:hello@monoteleprompter.com">hello@monoteleprompter.com</a> and we'll set you up.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
     <div class="head center reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2>Questions</h2>
+      <h2>Common <i>questions.</i></h2>
     </div>
     <div class="faq reveal">
-      <details><summary>Is it a one-time price or a subscription?</summary><p>Your choice. Mono for Mac is $39.99 once and it's yours. If you also want the iPhone app, Mono Pro covers both for $29.99 a year, $6.99 a month, or $59.99 once.</p></details>
+      <details><summary>Is it a one-time price or a subscription?</summary><p>Your choice: $49.99 once and it's yours, or $6.99 a month. Either way you get Mono for both Mac and iPhone.</p></details>
       <details><summary>How does the free trial work?</summary><p>Download Mono and start the trial from inside the app. You get every feature for 7 days with no payment needed. When the week is up, buy it if you want to keep it.</p></details>
       <details><summary>Can people see my script when I share my screen?</summary><p>No. Mono hides itself from screen sharing, screenshots and screen recordings, so Zoom, Meet, Teams and the rest only see your slides and your face.</p></details>
       <details><summary>My Mac doesn't have a notch. Does it still work?</summary><p>Yes. On Macs without a notch the prompter sits at the top center of the screen, right under the camera. You can also switch to a floating window and put it anywhere.</p></details>
@@ -560,8 +377,8 @@ footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
 
 <section class="final">
   <div class="wrap reveal">
-    <h2>Say what you mean. Looking right at them.</h2>
-    <p class="lead">Free for 7 days. Then $39.99, once.</p>
+    <h2>Say what you mean. <i>Looking right at them.</i></h2>
+    <p class="lead">Free for 7 days. Then $6.99 a month, or $49.99 once.</p>
     <a class="btn" href="https://apps.apple.com/app/id6835562470">Download on the Mac App Store</a>
   </div>
 </section>
@@ -577,12 +394,17 @@ footer .fl a{color:var(--muted)}footer .fl a:hover{color:var(--ink)}
     </div>
     <span>&copy; 2026 Cassandra Studios</span>
   </div>
+  <div class="wrap co">
+    <address>73 Bulgaria blvd., Triaditsa Distr., Sofia, 1404, Bulgaria</address>
+    <span>VAT ID: BG206817882</span>
+    <a href="mailto:hello@monoteleprompter.com">hello@monoteleprompter.com</a>
+  </div>
 </footer>
 
 <script src="demo.js?v=2" defer></script>
-<script src="features.js?v=16" defer></script>
-<script src="header.js?v=1" defer></script>
-<script src="orbit.js?v=8" defer></script>
+<script src="features.js?v=35" defer></script>
+<script src="header.js?v=2" defer></script>
+<script src="orbit.js?v=20" defer></script>
 <script>
 (()=>{const col=document.querySelector('.vh-col');if(!col)return;
 const ls=[...col.children],n=ls.length/2;let i=0;
@@ -596,5 +418,7 @@ addEventListener('resize',show)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="heromac.js?v=10" defer></script>
+<script src="reviews.js?v=2"></script>
 </body>
 </html>
